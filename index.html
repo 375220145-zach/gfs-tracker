@@ -24,11 +24,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hira
 .btn.pri{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 1px 2px rgba(79,70,229,.3)}.btn.pri:hover{background:#4338ca}
 .btn.sm{padding:4px 10px;font-size:12px}
 /* empty state */
-#drop{padding:56px 24px;text-align:center;cursor:pointer;border:1.5px dashed #c7cbd3;background:#fff;border-radius:16px;transition:all .15s}
-#drop:hover,#drop.over,body.dragging #drop{border-color:var(--ac);background:#fafaff}
 .ico{width:56px;height:56px;border-radius:14px;background:var(--ac2);display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px}
-#drop h2{font-size:18px;font-weight:650;margin:0 0 6px;letter-spacing:-.01em}#drop p{margin:0 0 18px;color:var(--mu);font-size:13px}
-.slas{display:flex;gap:8px;justify-content:center;margin-top:22px;flex-wrap:wrap}
 .note{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#854d0e;background:#fefce8;border:1px solid #fef08a;border-radius:10px;padding:10px 14px;margin-top:14px}
 .how{margin-top:28px}.how h3,.sec h3{font-size:15px;font-weight:650;margin:0;letter-spacing:-.01em}
 .hg4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:12px}
@@ -189,32 +185,6 @@ table.sub th{position:sticky;top:0;background:#f8fafc;font-size:11.5px;padding:6
 .ksplit{display:flex;gap:2px 7px;flex-wrap:wrap;white-space:nowrap;font-size:11.5px;margin-top:3px;color:var(--mu)}.ksplit b{font-weight:600}
 @media (max-width:1180px){.kgrid{grid-template-columns:1fr}.hg4{grid-template-columns:repeat(2,1fr)}}
 
-details.sop{background:var(--card);border:1px solid var(--bd);border-radius:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
-details.sop>summary{cursor:pointer;list-style:none;padding:13px 18px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:650;color:var(--tx);user-select:none}
-details.sop>summary::-webkit-details-marker{display:none}
-details.sop>summary .sico{width:28px;height:28px;border-radius:8px;background:var(--ac2);display:inline-flex;align-items:center;justify-content:center;flex:none}
-details.sop>summary .chev{color:var(--mu2);transition:transform .15s;display:inline-flex}
-details.sop[open]>summary .chev{transform:rotate(90deg)}
-details.sop>summary .hint{font-weight:400;font-size:12.5px;color:var(--mu);margin-left:auto}
-details.sop>summary:hover .hint{color:var(--ac)}
-.sopbody{padding:0 18px 18px;border-top:1px solid var(--bd2)}
-.sopintro{font-size:13px;color:var(--tx2);margin:12px 0 14px}
-.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
-.step{border:1px solid var(--bd);border-radius:12px;padding:12px;background:#fbfbfd;display:flex;flex-direction:column}
-.step h3{margin:0 0 5px;font-size:13.5px;font-weight:650;display:flex;align-items:center;gap:8px;color:var(--tx)}
-.step .num{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:11px;background:var(--ac);color:#fff;font-size:12px;font-weight:700;flex:none}
-.step p{margin:0 0 10px;font-size:12.5px;line-height:1.5;color:var(--tx2)}.step p b{color:var(--tx);font-weight:600}
-.step img{width:100%;height:150px;object-fit:cover;object-position:top left;background:#fff;border:1px solid var(--bd2);border-radius:8px;cursor:zoom-in;margin-top:auto;transition:box-shadow .15s}
-.step img:hover{box-shadow:0 0 0 3px var(--ac2)}
-.step.final{background:#f0fdf4;border-color:#bbf7d0}.step.final .num{background:#16a34a}
-.step.final a{color:#15803d;font-weight:600;font-size:12.5px;text-decoration:none;margin-bottom:8px;display:inline-block}
-#lb{position:fixed;inset:0;background:rgba(15,23,42,.86);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:2000;padding:20px}
-#lb.on{display:flex}#lb img{max-width:92vw;max-height:80vh;background:#fff;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
-#lbcap{color:#e2e8f0;font-size:14px;margin-top:14px;text-align:center;max-width:900px;line-height:1.55}#lbcap b{color:#fff}
-#lb .lbbtn{position:fixed;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);border:0;color:#fff;font-size:30px;width:48px;height:68px;border-radius:10px;cursor:pointer}
-#lb .lbbtn:hover{background:rgba(255,255,255,.22)}#lbprev{left:14px}#lbnext{right:14px}
-#lbclose{position:fixed;top:12px;right:16px;background:none;border:0;color:#fff;font-size:30px;cursor:pointer;line-height:1}
-#lbn{position:fixed;top:18px;left:20px;color:#cbd5e1;font-size:13px}
 /* ===== v2 follow-up ===== */
 .fu-top{display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 16px;align-items:center}
 .ft{display:flex;align-items:center;gap:8px;font-size:13px;min-width:0;flex-wrap:wrap}.ft .fl{font-size:11.5px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
@@ -272,16 +242,17 @@ details.more>summary::-webkit-details-marker{display:none}details.more>summary:b
 
 :focus-visible{outline:2px solid #245f9e;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#demoStatus{font-size:13.5px;font-weight:600;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:9px 12px;margin:0 0 12px;line-height:1.45}#demoStatus.demo{color:#92400e;background:#fffbeb;border-color:#fcd34d}#demoStatus.warn{color:#991b1b;background:#fef2f2;border-color:#fecaca}
 </style></head><body>
 <header class="top"><div class="in">
   <div class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg></div>
   <div class="brand"><h1>Hub SLA Tracker</h1><span>See your hub's SLA status and which parcels to chase first</span></div>
   <div class="sp"></div>
-  <span class="pill">Fictional demo</span>
+  <span class="pill">Read-only</span>
 </div></header>
 <main class="wrap">
 <noscript><div class="note">This page needs JavaScript enabled.</div></noscript>
-<div id="demoStatus" class="note" role="status" aria-live="polite">Open a hub’s demo link to view its latest snapshot.</div>
+<div id="demoStatus" class="note" role="status" aria-live="polite">Open the full link for your hub to view its latest list.</div>
 <div id="out" style="display:none">
   <div id="board">
     <div class="rscope" id="rScope"></div>
@@ -302,7 +273,7 @@ details.more>summary::-webkit-details-marker{display:none}details.more>summary:b
   <div class="card fu-top" id="fuTop"></div>
   <div class="card sec fu" id="fuSec"><div class="sech"><div class="tabs" id="fuTabs"><button data-f="drv" class="on">Driver follow-up</button><button data-f="wh">Warehouse dispatch</button><button data-f="prev">Previous follow-ups</button></div></div>
     <div class="fu-scope" id="fuScope"></div><div id="f_drv"></div><div id="f_wh" style="display:none"></div><div id="f_prev" style="display:none"></div></div>
-  <details class="more" id="more"><summary>Lists, tutorial &amp; more</summary>
+  <details class="more" id="more"><summary>Lists &amp; more</summary>
   <div class="card sec" id="drvSec" style="display:none"><div class="sech row"><div class="ttl"><span class="tic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>Driver follow-up</h3></div><div class="dsw"><span class="ds">Parcels each driver still has to deliver in time (not signed, not overdue). Most &lt; 24h first. Click a row to see the parcels.</span><span class="dall"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Shows actionable parcels from all collect dates in the file, regardless of the date filter (overdue excluded)</span></div><span class="sp"></span><button class="btn sm" id="cpDrv" aria-label="Copy driver tracking numbers" data-ck="drvAll"></button><button class="btn sm pri" id="cpMsgAll" aria-label="Copy driver follow-ups" data-msg="all"></button></div><div class="tw tall" id="drvTbl"></div></div>
   <div class="card sec"><div class="sech"><h3>By collect date</h3><span class="ds">Still savable = not signed and not overdue. Best = rate if every savable parcel is signed in time.</span></div><div class="tw" id="dayTbl"></div></div>
   <div class="card sec">
@@ -2364,8 +2335,9 @@ var SlaWriter = (function(){
 })();
 
 </script>
+<script>(function(){if(!window.SlaCore)return;SlaCore.nowWall=function(d){d=d||new Date();var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Johannesburg',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(d).forEach(function(x){p[x.type]=x.value});return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second)}})();</script>
 <script>
-var L={"lang": "en", "kAllLate": "All late parcels", "kAllLateSa": "signed late", "kAllLateSb": "not signed", "needLine": "{n} of {t} must be on time for {p}", "tgtOk": "Target reached", "tgtGap": "{n} short", "tgtCan": "{m} still savable \u2013 target reachable", "tgtCant": "{k} short even if all are saved", "cNeed": "Need for target", "needS": "need {n}", "gapS": "{n} short", "shortS": "can't reach (\u2212{n})", "kLate": "Signed late", "kLateS": "signed after the deadline", "grpDone": "Already decided", "grpDoneS": "signed, or already late", "grpTodo": "Still actionable", "grpTodoS": "not signed, still in time", "kOfd": "Out for delivery (OFD)", "kOfdS": "not signed, with a driver", "overS": "Late", "drvTitle": "Driver follow-up", "inbNewS": "Never dispatched", "inbFailS": "Back after failed attempt", "tFail": "Failed \u2013 to redeliver", "failHelp": "Open parcels (not signed, not overdue, not RTO) with at least one failed attempt: Ofd times \u2265 1 and status NOT_SIGNED or INBOUND, or LOAD with a delivery exception. Arrange redelivery before the deadline.", "fExc": "Exception type", "fAttempts": "Attempts", "fExcRaw": "Exception", "fLastDrv": "Last driver", "excT": {"phone": "Wrong phone", "addr": "Address problem", "time": "Customer not available", "other": "Other exception", "none": "No exception recorded"}, "emptyFail": "No failed parcels waiting for redelivery.", "aFail": "<b>{n}<\/b> parcel(s) failed delivery and must be redelivered.", "aFailGo": "View list", "shipper": "Shipper", "shipTemu": "Only TEMU", "shipAll": "All shippers (incl. FORDEAL etc.)", "drvAllNote": "Shows actionable parcels from all collect dates in the file, regardless of the date filter (overdue excluded)", "pCol": "Collect", "msgCol": "collect {d}", "drvDesc": "Parcels each driver still has to deliver in time (not signed, not overdue). Most < 24h first. Click a row to see the parcels.", "dcDrv": "Driver", "dcOver": "Overdue", "dcUrg": "Urgent <24h", "dcFail": "Failed", "dcExc": "Exception", "dcOfd": "OFD", "dcMin": "Earliest deadline", "dcAct": "What to do", "unassigned": "No driver / in warehouse", "unassignedS": "not assigned to a driver yet", "drvSub": "{n} open \u00b7 watch {w}", "copyMsg": "Copy message", "copyMsgAll": "Copy all messages", "copyAllDrv": "Copy all numbers", "copiedMsg": "Copied follow-up message ({n} driver(s))", "actOver": "{n} overdue \u2013 deliver today", "actUrg": "{n} must be signed today", "actFail": "{n} failed attempt(s), re-dispatch", "actAddr": "{n} address problem(s), call the customer", "actPhone": "{n} wrong phone number(s), verify", "actTime": "{n} customer not available, reschedule", "actOther": "{n} other exception(s)", "actWatch": "{n} due tomorrow, keep an eye on them", "actSafe": "Enough time, deliver as planned", "actInbN": "{n} not assigned to a driver \u2013 assign one now", "msgHead": "[{hub} SLA follow-up] {time}", "msgDrv": "Driver: {d}", "msgSum": "{n} parcel(s) not signed: {parts}", "msgAsk": "Please deliver these first:", "msgOver": "overdue", "msgLeft": "{h}h left", "msgFail": "failed attempt", "dfLbl": "Collect date", "dfAll": "All", "dfLast7": "Last 7 days", "dfDays": "{n} day(s)", "dfAllRange": "All dates", "dfParcels": "{n} parcels", "dfHint": "one day or all", "wd": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], "copyAll": "Copy all tracking numbers", "copied": "Copied {n} tracking number(s)", "copiedOne": "Copied {t}", "copyCur": "Copy current ({n})", "copyFail": "Copy was blocked by the browser. Press Ctrl+C / Cmd+C to copy the selected text.", "sepNl": "New line", "sepComma": "Comma", "sepLbl": "Separator", "more": "+ {n} more", "clickCopy": "Click to copy the tracking numbers", "clickOne": "Click to copy", "copyDrv": "Copy this driver's tracking numbers", "close": "Close", "hoverCopy": "Hover or click a card to copy its tracking numbers", "kOn": "Signed on time", "kOnS": "signed before deadline", "title": "Hub SLA Tracker", "sub": "See your hub's SLA status and which parcels to chase first", "offline": "Offline \u00b7 nothing is uploaded", "dropTitle": "Drop your hub's inbound / package export here", "dropSub": "One day or a full week \u00b7 .xlsx, .xls or .csv", "choose": "Choose file", "tip": "Save this file to your computer and double-click it to open in Chrome, Edge or Safari. Previews inside WhatsApp, WeChat or other chat apps show a blank page.", "noJs": "This page needs JavaScript enabled.", "how": "How it works", "h1t": "Auto-fixes the format", "h1": "If everything is stuck in column A, it is split on Tab and comma automatically (same as Excel Text to Columns).", "h2t": "SLA by hub", "h2": "JET PARK, PRETORIA and SOWETO 96h, BLOEMFONTEIN 168h, other hubs 96h by default. Deadline = Collect + SLA hours.", "h3t": "Categories", "h3": "Not signed: Overdue (past deadline), Urgent (< 24h), Watch (24\u201348h), Safe (> 48h). Launch RTO Time = RTO (missed). No Collect time = listed separately, not in rates.", "h4t": "Rates and weeks", "h4": "Current rate = signed on time / total. Best achievable = (on time + still savable) / total. Week = Mon\u2013Sun, named by Monday (week1123 = 23\u201329 Nov).", "hub": "Hub", "sla": "SLA", "hours": "h", "target": "Target", "asOf": "Status as of", "now": "Now", "download": "Download report", "changeFile": "Change file", "sheet": "Sheet", "allHubs": "All hubs (each with its own SLA)", "ownSla": "each hub uses its own SLA", "stdSla": "standard {h}h", "unknownHub": "unknown hub, using {h}h \u2013 please check", "curRate": "Current on-time rate", "maxRate": "Best achievable", "maxRateSub": "if all savable parcels are saved", "onTimeOf": "{a} of {b} signed on time", "legOn": "On time", "legSave": "Still savable", "legLost": "Lost (overdue / late / RTO)", "tgtLbl": "Target {t}", "kOver": "Overdue, not signed", "kOverS": "past deadline, still not signed", "kUrg": "Urgent", "kUrgS": "< 24h left", "kWatch": "Watch", "kWatchS": "24\u201348h left", "kSafe": "Safe", "kSafeS": "> 48h left", "kInb": "In warehouse (INBOUND)", "kInbS": "INBOUND, not overdue", "kTot": "Total parcels", "kTotS": "with Collect time", "late": "Signed late", "rto": "RTO", "noCol": "No Collect time", "aInb": "<b>{n}<\/b> parcel(s) are in the warehouse (INBOUND): {a} never dispatched, {b} back after a failed attempt \u2013 dispatch these first.", "aUrg": "<b>{n}<\/b> parcel(s) must be signed within 24 hours or they become late.", "aNoCol": "<b>{n}<\/b> parcel(s) have no Collect time and are not included in the rates.", "byDay": "By collect date", "byDayS": "Still savable = not signed and not overdue. Best = rate if every savable parcel is signed in time.", "cWeek": "Week", "cDay": "Collect date", "cTot": "Total", "cOn": "On time", "cLate": "Late", "cOver": "Overdue unsigned", "cSave": "Still savable", "cInb": "In warehouse", "cRate": "Current rate", "cMax": "Best", "cNote": "Status", "weekTotal": "Week total", "deadline": "Deadline", "nOk": "On target", "nSave": "Can still reach", "nBad": "Cannot reach", "nNone": "Missed", "nSaveS": "chase {n}", "nBadS": "{n} still savable", "tChase": "Chase list", "tDrv": "By driver", "tOver": "Overdue unsigned", "tOther": "RTO / no Collect / sign TBC", "fDrv": "Driver", "fSt": "Status", "fCat": "Urgency", "all": "All", "allDrv": "All drivers", "nParcels": "{n} parcels", "chaseHelp": "Not signed and not overdue, most urgent first.", "drvHelp": "Click a driver to see their chase list.", "overHelp": "Already late, but still need to be delivered.", "pTn": "Tracking No", "pLeft": "Hours left", "pDl": "Deadline", "pSt": "Status", "pOfd": "Ofd", "pDrv": "Driver", "pExc": "Delivery exception", "pCity": "City / District", "pPhone": "Cellphone", "pLatest": "Latest track", "dUrg": "Urgent", "dWatch": "Watch", "dSafe": "Safe", "dOver": "Overdue", "dOpen": "Open", "dInb": "In warehouse", "dExc": "Exception", "noDriver": "(no driver)", "oCat": "Category", "oRaw": "Collect (raw)", "emptyChase": "Nothing to chase with these filters.", "emptyOver": "No overdue parcels.", "emptyDrv": "Nothing open.", "emptyOther": "No RTO parcels, no parcels without Collect time and no signed parcels without a sign time.", "first2000": "Showing the first 2000 of {n}; the download has all.", "usingSheet": "sheet \u201c{s}\u201d \u00b7 {n} parcels", "fixed": "Column A format fixed automatically", "missCols": "Columns not found: {c}", "noData": "No parcel data found. The file needs at least the columns \u201cTracking No\u201d and \u201cCollect\u201d.", "cantRead": "Could not read this file: ", "rows": "rows", "urgS": "Urgent", "watchS": "Watch", "safeS": "Safe", "hLeft": "{h}h", "hOver": "{h}h late", "fnPrefix": "SLA ", "fnAll": "ALL HUBS", "fnAsOf": " as of ", "hubsAll": "All hubs", "status": {"INBOUND": "In warehouse", "OFD": "Out for delivery", "SIGN": "Signed", "NOT_SIGNED": "Failed attempt", "LOAD": "Loaded"}, "legend": "Status codes: INBOUND = in warehouse, LOAD = loaded, OFD = out for delivery, NOT_SIGNED = failed attempt, SIGN = signed."};
+var L={"lang": "en", "kAllLate": "All late parcels", "kAllLateSa": "signed late", "kAllLateSb": "not signed", "needLine": "{n} of {t} must be on time for {p}", "tgtOk": "Target reached", "tgtGap": "{n} short", "tgtCan": "{m} still savable \u2013 target reachable", "tgtCant": "{k} short even if all are saved", "cNeed": "Need for target", "needS": "need {n}", "gapS": "{n} short", "shortS": "can't reach (\u2212{n})", "kLate": "Signed late", "kLateS": "signed after the deadline", "grpDone": "Already decided", "grpDoneS": "signed, or already late", "grpTodo": "Still actionable", "grpTodoS": "not signed, still in time", "kOfd": "Out for delivery (OFD)", "kOfdS": "not signed, with a driver", "overS": "Late", "drvTitle": "Driver follow-up", "inbNewS": "Never dispatched", "inbFailS": "Back after failed attempt", "tFail": "Failed \u2013 to redeliver", "failHelp": "Open parcels (not signed, not overdue, not RTO) with at least one failed attempt: Ofd times \u2265 1 and status NOT_SIGNED or INBOUND, or LOAD with a delivery exception. Arrange redelivery before the deadline.", "fExc": "Exception type", "fAttempts": "Attempts", "fExcRaw": "Exception", "fLastDrv": "Last driver", "excT": {"phone": "Wrong phone", "addr": "Address problem", "time": "Customer not available", "other": "Other exception", "none": "No exception recorded"}, "emptyFail": "No failed parcels waiting for redelivery.", "aFail": "<b>{n}<\/b> parcel(s) failed delivery and must be redelivered.", "aFailGo": "View list", "shipper": "Shipper", "shipTemu": "Only TEMU", "shipAll": "All shippers (incl. FORDEAL etc.)", "drvAllNote": "Shows actionable parcels from all collect dates in the file, regardless of the date filter (overdue excluded)", "pCol": "Collect", "msgCol": "collect {d}", "drvDesc": "Parcels each driver still has to deliver in time (not signed, not overdue). Most < 24h first. Click a row to see the parcels.", "dcDrv": "Driver", "dcOver": "Overdue", "dcUrg": "Urgent <24h", "dcFail": "Failed", "dcExc": "Exception", "dcOfd": "OFD", "dcMin": "Earliest deadline", "dcAct": "What to do", "unassigned": "No driver / in warehouse", "unassignedS": "not assigned to a driver yet", "drvSub": "{n} open \u00b7 watch {w}", "copyMsg": "Copy message", "copyMsgAll": "Copy all messages", "copyAllDrv": "Copy all numbers", "copiedMsg": "Copied follow-up message ({n} driver(s))", "actOver": "{n} overdue \u2013 deliver today", "actUrg": "{n} must be signed today", "actFail": "{n} failed attempt(s), re-dispatch", "actAddr": "{n} address problem(s), call the customer", "actPhone": "{n} wrong phone number(s), verify", "actTime": "{n} customer not available, reschedule", "actOther": "{n} other exception(s)", "actWatch": "{n} due tomorrow, keep an eye on them", "actSafe": "Enough time, deliver as planned", "actInbN": "{n} not assigned to a driver \u2013 assign one now", "msgHead": "[{hub} SLA follow-up] {time}", "msgDrv": "Driver: {d}", "msgSum": "{n} parcel(s) not signed: {parts}", "msgAsk": "Please deliver these first:", "msgOver": "overdue", "msgLeft": "{h}h left", "msgFail": "failed attempt", "dfLbl": "Collect date", "dfAll": "All", "dfLast7": "Last 7 days", "dfDays": "{n} day(s)", "dfAllRange": "All dates", "dfParcels": "{n} parcels", "dfHint": "one day or all", "wd": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], "copyAll": "Copy all tracking numbers", "copied": "Copied {n} tracking number(s)", "copiedOne": "Copied {t}", "copyCur": "Copy current ({n})", "copyFail": "Copy was blocked by the browser. Press Ctrl+C / Cmd+C to copy the selected text.", "sepNl": "New line", "sepComma": "Comma", "sepLbl": "Separator", "more": "+ {n} more", "clickCopy": "Click to copy the tracking numbers", "clickOne": "Click to copy", "copyDrv": "Copy this driver's tracking numbers", "close": "Close", "hoverCopy": "Hover or click a card to copy its tracking numbers", "kOn": "Signed on time", "kOnS": "signed before deadline", "title": "Hub SLA Tracker", "sub": "See your hub's SLA status and which parcels to chase first", "noJs": "This page needs JavaScript enabled.", "hub": "Hub", "sla": "SLA", "hours": "h", "target": "Target", "asOf": "Status as of", "now": "Now", "download": "Download report", "sheet": "Sheet", "allHubs": "All hubs (each with its own SLA)", "ownSla": "each hub uses its own SLA", "stdSla": "standard {h}h", "unknownHub": "unknown hub, using {h}h \u2013 please check", "curRate": "Current on-time rate", "maxRate": "Best achievable", "maxRateSub": "if all savable parcels are saved", "onTimeOf": "{a} of {b} signed on time", "legOn": "On time", "legSave": "Still savable", "legLost": "Lost (overdue / late / RTO)", "tgtLbl": "Target {t}", "kOver": "Overdue, not signed", "kOverS": "past deadline, still not signed", "kUrg": "Urgent", "kUrgS": "< 24h left", "kWatch": "Watch", "kWatchS": "24\u201348h left", "kSafe": "Safe", "kSafeS": "> 48h left", "kInb": "In warehouse (INBOUND)", "kInbS": "INBOUND, not overdue", "kTot": "Total parcels", "kTotS": "with Collect time", "late": "Signed late", "rto": "RTO", "noCol": "No Collect time", "aInb": "<b>{n}<\/b> parcel(s) are in the warehouse (INBOUND): {a} never dispatched, {b} back after a failed attempt \u2013 dispatch these first.", "aUrg": "<b>{n}<\/b> parcel(s) must be signed within 24 hours or they become late.", "aNoCol": "<b>{n}<\/b> parcel(s) have no Collect time and are not included in the rates.", "byDay": "By collect date", "byDayS": "Still savable = not signed and not overdue. Best = rate if every savable parcel is signed in time.", "cWeek": "Week", "cDay": "Collect date", "cTot": "Total", "cOn": "On time", "cLate": "Late", "cOver": "Overdue unsigned", "cSave": "Still savable", "cInb": "In warehouse", "cRate": "Current rate", "cMax": "Best", "cNote": "Status", "weekTotal": "Week total", "deadline": "Deadline", "nOk": "On target", "nSave": "Can still reach", "nBad": "Cannot reach", "nNone": "Missed", "nSaveS": "chase {n}", "nBadS": "{n} still savable", "tChase": "Chase list", "tDrv": "By driver", "tOver": "Overdue unsigned", "tOther": "RTO / no Collect / sign TBC", "fDrv": "Driver", "fSt": "Status", "fCat": "Urgency", "all": "All", "allDrv": "All drivers", "nParcels": "{n} parcels", "chaseHelp": "Not signed and not overdue, most urgent first.", "drvHelp": "Click a driver to see their chase list.", "overHelp": "Already late, but still need to be delivered.", "pTn": "Tracking No", "pLeft": "Hours left", "pDl": "Deadline", "pSt": "Status", "pOfd": "Ofd", "pDrv": "Driver", "pExc": "Delivery exception", "pCity": "City / District", "pPhone": "Cellphone", "pLatest": "Latest track", "dUrg": "Urgent", "dWatch": "Watch", "dSafe": "Safe", "dOver": "Overdue", "dOpen": "Open", "dInb": "In warehouse", "dExc": "Exception", "noDriver": "(no driver)", "oCat": "Category", "oRaw": "Collect (raw)", "emptyChase": "Nothing to chase with these filters.", "emptyOver": "No overdue parcels.", "emptyDrv": "Nothing open.", "emptyOther": "No RTO parcels, no parcels without Collect time and no signed parcels without a sign time.", "first2000": "Showing the first 2000 of {n}; the download has all.", "usingSheet": "sheet \u201c{s}\u201d \u00b7 {n} parcels", "fixed": "Column A format fixed automatically", "missCols": "Columns not found: {c}", "noData": "No parcel data found. The file needs at least the columns \u201cTracking No\u201d and \u201cCollect\u201d.", "cantRead": "Could not read this file: ", "rows": "rows", "urgS": "Urgent", "watchS": "Watch", "safeS": "Safe", "hLeft": "{h}h", "hOver": "{h}h late", "fnPrefix": "SLA ", "fnAll": "ALL HUBS", "fnAsOf": " as of ", "hubsAll": "All hubs", "status": {"INBOUND": "In warehouse", "OFD": "Out for delivery", "SIGN": "Signed", "NOT_SIGNED": "Failed attempt", "LOAD": "Loaded"}, "legend": "Status codes: INBOUND = in warehouse, LOAD = loaded, OFD = out for delivery, NOT_SIGNED = failed attempt, SIGN = signed."};
 (function(){
 var $=function(id){return document.getElementById(id)};
 var S={cands:[],cand:null,hub:'',sla:{},res:null,fileName:'',driver:'',status:'',cat:'',cust:'TEMU',fExc:'',fDrv:''};
@@ -2474,7 +2446,7 @@ function loadFromBytes(u8, name){
   return loadWorkbook(u8, name);
 }
 function extractHint(){
-  return 'Extract the zip first (right-click the zip and choose Extract All) and choose the file from the extracted folder in Chrome or Edge.';
+  return 'The data file could not be read.';
 }
 function fileHead(file, extraName){
   var label=extraName||(file&&file.name)||'this file';
@@ -2800,8 +2772,10 @@ const link = new URLSearchParams(location.hash.slice(1));
 const site = link.get('hub');
 const secret = link.get('key') || '';
 const status = $('demoStatus');
+const pill = document.querySelector('.top .pill');
 let activeVersion = null;
 let activeLabel = '';
+let rendered = false;
 let busy = false;
 
 function base64Url(s) {
@@ -2810,10 +2784,14 @@ function base64Url(s) {
 }
 
 async function vitalFetch(path) {
-  const response = await fetch(path, {cache:'no-store', referrerPolicy:'no-referrer'});
+  // cache-bust: GitHub Pages / CDNs may serve a stale copy for a few minutes
+  const response = await fetch(path + (path.includes('?') ? '&' : '?') + 't=' + Date.now(),
+                               {cache:'no-store', referrerPolicy:'no-referrer'});
   if (!response.ok) throw new Error('The update is not available yet.');
   return response;
 }
+
+const DAY = /^\d{4}-\d\d-\d\d$/, MINUTE = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/;
 
 async function readStationSnapshot(entry, key) {
   const payload = new Uint8Array(await (await vitalFetch('./' + site + '.bin')).arrayBuffer());
@@ -2825,11 +2803,19 @@ async function readStationSnapshot(entry, key) {
     additionalData:new TextEncoder().encode(site + '|' + entry.version)
   }, key, payload.subarray(12));
   const snapshot = JSON.parse(new TextDecoder().decode(decoded));
-  if (snapshot.hub !== site || snapshot.version !== entry.version || snapshot.sample !== true ||
-      !/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(snapshot.asOf) ||
-      !/^\d{4}-\d\d-\d\d$/.test(snapshot.from) || !/^\d{4}-\d\d-\d\d$/.test(snapshot.to)) {
+  // production (sample:false) and fictional demo (sample:true) are both accepted
+  if (snapshot.hub !== site || snapshot.version !== entry.version || typeof snapshot.sample !== 'boolean' ||
+      !MINUTE.test(snapshot.asOf) || !DAY.test(snapshot.from) || !DAY.test(snapshot.to) || snapshot.from > snapshot.to ||
+      !Array.isArray(snapshot.table) || !Array.isArray(snapshot.table[0]) ||
+      (snapshot.exportedAt != null && !MINUTE.test(snapshot.exportedAt))) {
     throw new Error('Snapshot check failed.');
   }
+  if (snapshot.table.length === 1) {
+    // empty list is only valid when the source system confirmed zero parcels
+    if (snapshot.zero !== true) throw new Error('Empty snapshot without confirmed zero.');
+    return {snapshot, data:null};
+  }
+  if (snapshot.zero === true) throw new Error('Confirmed-zero snapshot carries rows.');
   const data = SlaCore.parse(snapshot.table);
   if (!data || data.hubs.length !== 1 || data.hubs[0].hub !== sites[site] ||
       data.records.length !== snapshot.table.length - 1 ||
@@ -2841,18 +2827,38 @@ async function readStationSnapshot(entry, key) {
   return {snapshot, data};
 }
 
+function md(d) { return d.slice(5); }
+
+function labelFor(snapshot, n) {
+  const when = (snapshot.exportedAt || snapshot.asOf).replace('T', ' ');
+  return '最后成功更新时间 Last successful update: ' + when + ' SAST · Collect ' + md(snapshot.from) + ' → ' +
+    md(snapshot.to) + ' · ' + (snapshot.zero ? 'confirmed 0 parcels' : n + ' parcels') +
+    (snapshot.sample ? ' · 虚构 TEST demo data' : '');
+}
+
 function showStation({snapshot,data}) {
+  if (pill) pill.textContent = (snapshot.sample ? 'Fictional demo · ' : 'Live · read-only · ') +
+    sites[site].replace(/^GFS | Hub$/g, '');
+  status.classList.toggle('demo', !!snapshot.sample);
+  if (!data) {
+    // confirmed zero: no parcels in this Collect window for this hub
+    $('out').style.display = 'none';
+    activeVersion = snapshot.version;
+    activeLabel = labelFor(snapshot, 0) + ' · No parcels to follow up.';
+    status.textContent = activeLabel;
+    return;
+  }
   const cand = {name:sites[site],data};
   S.cands = [cand];
-  $('nowIn').value = snapshot.asOf;
-  if (!activeVersion) useSheet(0);
+  $('nowIn').value = snapshot.asOf;          // V2 "Status as of" = the export moment (SAST)
+  if (!rendered) { useSheet(0); rendered = true; }
   else {
     S.cand = cand;
+    $('out').style.display = '';
     run();
   }
   activeVersion = snapshot.version;
-  activeLabel = 'Demo snapshot ' + snapshot.asOf.replace('T', ' ') + ' SAST · Collect ' +
-    snapshot.from + ' to ' + snapshot.to;
+  activeLabel = labelFor(snapshot, data.records.length);
   status.textContent = activeLabel;
 }
 
@@ -2867,16 +2873,23 @@ async function refreshStation(key) {
     }
     if (entry.version !== activeVersion) showStation(await readStationSnapshot(entry, key));
     else status.textContent = activeLabel;
+    status.classList.remove('warn');
+    window.__GFS_VERSION = activeVersion;
   } catch {
-    status.textContent = activeVersion ? activeLabel + ' · New update unavailable' :
+    status.classList.add('warn');
+    status.textContent = activeVersion ? activeLabel + ' · New update unavailable, showing the last valid list' :
       'Snapshot unavailable. Check that you opened the full link for your hub.';
   } finally {
     busy = false;
+    window.__GFS_LASTCHECK = Date.now();
   }
 }
 
 async function startOnline() {
-  if (!Object.hasOwn(sites, site) || !/^[A-Za-z0-9_-]{43}$/.test(secret)) return;
+  if (!Object.hasOwn(sites, site) || !/^[A-Za-z0-9_-]{43}$/.test(secret)) {
+    status.textContent = 'Open the full link for your hub (it ends with #hub=…&key=…).';
+    return;
+  }
   status.textContent = 'Loading ' + sites[site] + '…';
   if (!crypto.subtle) {
     status.textContent = 'Open the HTTPS link in your browser to view the snapshot.';
@@ -2884,11 +2897,15 @@ async function startOnline() {
   }
   const key = await crypto.subtle.importKey('raw', base64Url(secret), {name:'AES-GCM'}, false, ['decrypt']);
   await refreshStation(key);
+  window.__gfsRefresh = () => refreshStation(key);
   window.setInterval(() => { if (!document.hidden) refreshStation(key); }, 60000);
   window.addEventListener('focus', () => refreshStation(key));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshStation(key); });
 }
 startOnline().catch(() => {status.textContent = 'This hub link could not be opened.';});
+// read-only probe for automated acceptance checks (tracking numbers of the current lists; nothing is sent anywhere)
+window.__gfsDebug = () => ({version: activeVersion, driver: ((S.fu && S.fu.groups.driver) || []).map(x => x.tracking),
+  signed: ((S.fu && S.fu.groups.signed) || []).map(x => x.tracking), chase: ((S.res && S.res.chase) || []).map(x => x.tracking)});
 
 })();
 </script></body></html>
