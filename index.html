@@ -13,7 +13,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hira
 .top{background:#fff;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:20}
 .top .in{max-width:1360px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:14px}
 .logo{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#6366f1,#4338ca);display:flex;align-items:center;justify-content:center;flex:none}
-.brand b{font-size:16px;font-weight:650;letter-spacing:-.01em;display:block;line-height:1.2}.brand span{font-size:12px;color:var(--mu)}
+.brand h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em;display:block;line-height:1.2}.brand span{font-size:12px;color:var(--mu)}
 .sp{flex:1}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--tx2);background:var(--bg);border:1px solid var(--bd);border-radius:999px;padding:4px 10px;white-space:nowrap}
 .dot{width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block}
@@ -273,12 +273,12 @@ details.more>summary::-webkit-details-marker{display:none}details.more>summary:b
 :focus-visible{outline:2px solid #245f9e;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<div class="top"><div class="in">
+<header class="top"><div class="in">
   <div class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg></div>
-  <div class="brand"><b>Hub SLA Tracker</b><span>See your hub's SLA status and which parcels to chase first</span></div>
+  <div class="brand"><h1>Hub SLA Tracker</h1><span>See your hub's SLA status and which parcels to chase first</span></div>
   <div class="sp"></div>
   <span class="pill">Fictional demo</span>
-</div></div>
+</div></header>
 <main class="wrap">
 <noscript><div class="note">This page needs JavaScript enabled.</div></noscript>
 <div id="demoStatus" class="note" role="status" aria-live="polite">Open a hub’s demo link to view its latest snapshot.</div>
@@ -286,12 +286,12 @@ details.more>summary::-webkit-details-marker{display:none}details.more>summary:b
   <div id="board">
     <div class="rscope" id="rScope"></div>
   <div class="card bar">
-    <div class="fld"><label>Hub</label><span class="hubv" id="hubName"></span><select id="hubSel" style="display:none"></select></div>
-    <div class="fld"><label>Shipper</label><select id="custSel"><option value="TEMU" selected>Only TEMU</option><option value="ALL">All shippers (incl. FORDEAL etc.)</option></select></div>
-    <div class="fld"><label>SLA</label><input type="number" id="slaIn" min="1" step="1"><span class="unit">h</span><span class="hint" id="slaNote"></span></div>
-    <div class="fld"><label>Target</label><input type="number" id="tgtIn" min="1" max="100" step="0.5" value="95"><span class="unit">%</span></div>
-    <div class="fld"><label>Status as of</label><input type="datetime-local" id="nowIn"><button class="btn sm" id="nowBtn">Now</button></div>
-    <div class="fld" id="sheetRow" style="display:none"><label>Sheet</label><select id="sheetSel"></select></div>
+    <div class="fld"><label>Hub</label><span class="hubv" id="hubName"></span><select id="hubSel" aria-label="Hub" style="display:none"></select></div>
+    <div class="fld"><label>Shipper</label><select id="custSel" aria-label="Shipper"><option value="TEMU" selected>Only TEMU</option><option value="ALL">All shippers (incl. FORDEAL etc.)</option></select></div>
+    <div class="fld"><label>SLA</label><input type="number" id="slaIn" aria-label="SLA hours" min="1" step="1"><span class="unit">h</span><span class="hint" id="slaNote"></span></div>
+    <div class="fld"><label>Target</label><input type="number" id="tgtIn" aria-label="Target percent" min="1" max="100" step="0.5" value="95"><span class="unit">%</span></div>
+    <div class="fld"><label>Status as of</label><input type="datetime-local" id="nowIn" aria-label="Status as of"><button class="btn sm" id="nowBtn">Now</button></div>
+    <div class="fld" id="sheetRow" style="display:none"><label>Sheet</label><select id="sheetSel" aria-label="Sheet"></select></div>
     <div class="sp"></div>
     <button class="btn pri" id="dl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Download report (.xlsx)</button>
   </div>
@@ -303,29 +303,29 @@ details.more>summary::-webkit-details-marker{display:none}details.more>summary:b
   <div class="card sec fu" id="fuSec"><div class="sech"><div class="tabs" id="fuTabs"><button data-f="drv" class="on">Driver follow-up</button><button data-f="wh">Warehouse dispatch</button><button data-f="prev">Previous follow-ups</button></div></div>
     <div class="fu-scope" id="fuScope"></div><div id="f_drv"></div><div id="f_wh" style="display:none"></div><div id="f_prev" style="display:none"></div></div>
   <details class="more" id="more"><summary>Lists, tutorial &amp; more</summary>
-  <div class="card sec" id="drvSec" style="display:none"><div class="sech row"><div class="ttl"><span class="tic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>Driver follow-up</h3></div><div class="dsw"><span class="ds">Parcels each driver still has to deliver in time (not signed, not overdue). Most &lt; 24h first. Click a row to see the parcels.</span><span class="dall"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Shows actionable parcels from all collect dates in the file, regardless of the date filter (overdue excluded)</span></div><span class="sp"></span><button class="btn sm" id="cpDrv" data-ck="drvAll"></button><button class="btn sm pri" id="cpMsgAll" data-msg="all"></button></div><div class="tw tall" id="drvTbl"></div></div>
+  <div class="card sec" id="drvSec" style="display:none"><div class="sech row"><div class="ttl"><span class="tic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>Driver follow-up</h3></div><div class="dsw"><span class="ds">Parcels each driver still has to deliver in time (not signed, not overdue). Most &lt; 24h first. Click a row to see the parcels.</span><span class="dall"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Shows actionable parcels from all collect dates in the file, regardless of the date filter (overdue excluded)</span></div><span class="sp"></span><button class="btn sm" id="cpDrv" aria-label="Copy driver tracking numbers" data-ck="drvAll"></button><button class="btn sm pri" id="cpMsgAll" aria-label="Copy driver follow-ups" data-msg="all"></button></div><div class="tw tall" id="drvTbl"></div></div>
   <div class="card sec"><div class="sech"><h3>By collect date</h3><span class="ds">Still savable = not signed and not overdue. Best = rate if every savable parcel is signed in time.</span></div><div class="tw" id="dayTbl"></div></div>
   <div class="card sec">
-    <div class="sech" style="padding-bottom:14px"><div class="tabs" id="tabs"><button data-t="chase" class="on"></button><button data-t="failed"></button><button data-t="overdue"></button><button data-t="other"></button></div></div>
+    <div class="sech" style="padding-bottom:14px"><div class="tabs" id="tabs"><button aria-label="Open" data-t="chase" class="on"></button><button aria-label="Failed attempts" data-t="failed"></button><button aria-label="Overdue" data-t="overdue"></button><button aria-label="Other" data-t="other"></button></div></div>
     <div id="p_chase">
-      <div class="filters"><label>Driver</label><select class="fsel" id="fDrv"></select><label>Status</label><select class="fsel" id="fSt"></select>
-        <label>Urgency</label><select class="fsel" id="fCat"><option value="">All</option><option value="Urgent">Urgent</option><option value="Watch">Watch</option><option value="Safe">Safe</option></select>
-        <span class="cnt" id="chaseCnt"></span><button class="btn sm" id="cpChase" data-ck="chaseCur"></button></div>
+      <div class="filters"><label>Driver</label><select class="fsel" id="fDrv" aria-label="Filter by driver"></select><label>Status</label><select class="fsel" id="fSt" aria-label="Filter by status"></select>
+        <label>Urgency</label><select class="fsel" id="fCat" aria-label="Filter by urgency"><option value="">All</option><option value="Urgent">Urgent</option><option value="Watch">Watch</option><option value="Safe">Safe</option></select>
+        <span class="cnt" id="chaseCnt"></span><button class="btn sm" id="cpChase" aria-label="Copy current tracking numbers" data-ck="chaseCur"></button></div>
       <div class="help">Not signed and not overdue, most urgent first. Status codes: INBOUND = in warehouse, LOAD = loaded, OFD = out for delivery, NOT_SIGNED = failed attempt, SIGN = signed.</div>
       <div class="tw tall" id="chaseTbl"></div></div>
     <div id="p_failed" style="display:none">
-      <div class="filters"><label>Exception type</label><select class="fsel" id="fExc"></select><label>Last driver</label><select class="fsel" id="fFDrv"></select>
-        <span class="cnt" id="failCnt"></span><button class="btn sm" id="cpFail" data-ck="failCur"></button></div>
+      <div class="filters"><label>Exception type</label><select class="fsel" id="fExc" aria-label="Exception type"></select><label>Last driver</label><select class="fsel" id="fFDrv" aria-label="Last driver"></select>
+        <span class="cnt" id="failCnt"></span><button class="btn sm" id="cpFail" aria-label="Copy failed attempts" data-ck="failCur"></button></div>
       <div class="help">Open parcels (not signed, not overdue, not RTO) with at least one failed attempt: Ofd times ≥ 1 and status NOT_SIGNED or INBOUND, or LOAD with a delivery exception. Arrange redelivery before the deadline.</div>
       <div class="tw tall" id="failTbl"></div></div>
-    <div id="p_overdue" style="display:none"><div class="tbar"><div class="help">Already late, but still need to be delivered.</div><button class="btn sm" id="cpOver" data-ck="overdue"></button></div><div class="tw tall" id="ovTbl"></div></div>
-    <div id="p_other" style="display:none"><div class="tbar"><div class="help"></div><button class="btn sm" id="cpOther" data-ck="other"></button></div><div class="tw tall" id="othTbl"></div></div>
+    <div id="p_overdue" style="display:none"><div class="tbar"><div class="help">Already late, but still need to be delivered.</div><button class="btn sm" id="cpOver" aria-label="Copy overdue tracking numbers" data-ck="overdue"></button></div><div class="tw tall" id="ovTbl"></div></div>
+    <div id="p_other" style="display:none"><div class="tbar"><div class="help"></div><button class="btn sm" id="cpOther" aria-label="Copy other tracking numbers" data-ck="other"></button></div><div class="tw tall" id="othTbl"></div></div>
   </div>
   </details>
 </div>
 </main>
 <div id="pop"></div><div id="toast"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span id="toastT"></span></div>
-<div id="fail"><div class="box"><b id="failT"></b><textarea id="failTa" readonly></textarea><div style="text-align:right"><button class="btn" id="failX">Close</button></div></div></div>
+<div id="fail"><div class="box"><b id="failT"></b><textarea id="failTa" aria-label="Text to copy" readonly></textarea><div style="text-align:right"><button class="btn" id="failX">Close</button></div></div></div>
 <script>
 /*! cpexcel.js (C) 2013-present SheetJS -- http://sheetjs.com */
 /*jshint -W100 */
