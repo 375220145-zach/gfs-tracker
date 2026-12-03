@@ -2270,9 +2270,9 @@ var SlaWriter = (function(){
   }
   var PCT='0.00%', F=SlaCore.fmt;
   function parcelRow(x){ return [x.tracking,{v:x.hoursLeft==null?'':Math.round(x.hoursLeft*10)/10,fill:hrsFill(x.hoursLeft),z:'0.0'},F(x.deadline),
-    {v:stName(x.status)+(x.inbound?' ('+t('IN WAREHOUSE')+')':''),fill:x.inbound?INB:null,bold:x.inbound},(/^\d+$/.test(x.ofd)?+x.ofd:x.ofd),x.driver,x.exc,x.city,x.district,x.phone,F(x.latest),F(x.collect),x.customer,catName(x.cat)]; }
-  var PH=['Tracking No','Hours left','Deadline','Status','Ofd times','Driver','Delivery Exception','City','District','Cellphone','Latest Track Time','Collect','Customer','Category'].map(t);
-  var PW=[20,11,17,24,9,30,34,16,18,13,17,17,14,14];
+    {v:stName(x.status)+(x.inbound?' ('+t('IN WAREHOUSE')+')':''),fill:x.inbound?INB:null,bold:x.inbound},(/^\d+$/.test(x.ofd)?+x.ofd:x.ofd),x.driver,x.exc,F(x.latest),F(x.collect),x.customer,catName(x.cat)]; }
+  var PH=['Tracking No','Hours left','Deadline','Status','Ofd times','Driver','Delivery Exception','Latest Track Time','Collect','Customer','Category'].map(t);
+  var PW=[20,11,17,24,9,30,34,17,17,14,14];
   function build(res, meta, aoa, header){
     var wb=XLSX.utils.book_new(), s=res.summary;
     // Summary
@@ -2299,9 +2299,9 @@ var SlaWriter = (function(){
     // Chase list
     ws={}; r=table(ws,0,PH,res.chase.map(parcelRow)); finish(ws,r-1,PH.length-1,PW,1,0); XLSX.utils.book_append_sheet(wb,ws,t('Chase List'));
     // Failed - to redeliver
-    var FH=['Tracking No','Collect','Hours left','Deadline','Status','Ofd times','Delivery Exception','Exception type','Last driver','City','District','Cellphone','Latest Track Time','Customer'].map(t);
-    ws={}; r=table(ws,0,FH,(res.failed||[]).map(function(x){var et=SlaCore.excType(x.exc)||'none';return [x.tracking,F(x.collect),{v:Math.round(x.hoursLeft*10)/10,fill:hrsFill(x.hoursLeft),z:'0.0'},F(x.deadline),{v:stName(x.status),fill:x.inbound?INB:null},x.attempts,x.exc,t('exc:'+et),x.driver,x.city,x.district,x.phone,F(x.latest),x.customer];}));
-    finish(ws,r-1,FH.length-1,[20,17,11,17,22,9,36,20,30,16,18,13,17,12],1,0); XLSX.utils.book_append_sheet(wb,ws,t('Failed - to redeliver'));
+    var FH=['Tracking No','Collect','Hours left','Deadline','Status','Ofd times','Delivery Exception','Exception type','Last driver','Latest Track Time','Customer'].map(t);
+    ws={}; r=table(ws,0,FH,(res.failed||[]).map(function(x){var et=SlaCore.excType(x.exc)||'none';return [x.tracking,F(x.collect),{v:Math.round(x.hoursLeft*10)/10,fill:hrsFill(x.hoursLeft),z:'0.0'},F(x.deadline),{v:stName(x.status),fill:x.inbound?INB:null},x.attempts,x.exc,t('exc:'+et),x.driver,F(x.latest),x.customer];}));
+    finish(ws,r-1,FH.length-1,[20,17,11,17,22,9,36,20,30,17,12],1,0); XLSX.utils.book_append_sheet(wb,ws,t('Failed - to redeliver'));
     ws={}; r=table(ws,0,PH,res.overdue.map(parcelRow)); finish(ws,r-1,PH.length-1,PW,1,0); XLSX.utils.book_append_sheet(wb,ws,t('Overdue'));
     // By driver
     if(meta.drivers){ ws={}; var DH2=['Driver','Urgent (<24h)','Watch (24-48h)','Safe (>48h)','Failed attempt','With delivery exception','Out for delivery','Open total','Earliest deadline','Min hours left','Collect dates (all in file)','Action'].map(t);
@@ -2311,17 +2311,32 @@ var SlaWriter = (function(){
     else { ws={}; var BH=['Driver','Urgent (<24h)','Watch (24-48h)','Safe (>48h)','Overdue','Open total','In warehouse','With delivery exception'].map(t);
     r=table(ws,0,BH,res.byDriver.map(function(d){return [d.driver==='(no driver)'?t('(no driver)'):d.driver,{v:d.urgent,fill:d.urgent?RED:null},{v:d.watch,fill:d.watch?AMB:null},d.safe,{v:d.overdue,fill:d.overdue?RED:null},d.open,d.inbound,d.exc];}));
     finish(ws,r-1,BH.length-1,[34,13,14,11,9,10,12,14],1,0); XLSX.utils.book_append_sheet(wb,ws,t('By Driver')); }
-    // Raw
-    ws={}; var names=header.names.slice(); while(names.length&&!names[names.length-1]) names.pop();
+    // Data detail: published columns only. Never recipient fields. If cand.aoa is missing,
+    // fill the sheet from res.list so Download never crashes on aoa[x.row].
+    ws={};
+    var RX=/recipient|^city$|^district$|^cellphone$|^phone$|^zone$/i;
+    function dropRecip(names, rows){
+      var keep=names.map(function(n,i){return RX.test(String(n||'').trim())?-1:i;}).filter(function(i){return i>=0;});
+      return {names:keep.map(function(i){return names[i];}),
+              rows:rows.map(function(r){return keep.map(function(i){return (r||[])[i];});})};
+    }
+    var names, grid;
+    if(aoa&&header&&header.names){
+      names=header.names.slice(); while(names.length&&!names[names.length-1]) names.pop();
+      var d=dropRecip(names, res.list.map(function(x){return aoa[x.row]||[];})); names=d.names; grid=d.rows;
+    } else {
+      names=['Tracking No','Final Hub','Current Hub','Collect','Load','Sign','Package Status','Package Exception','Delivery Exception','Delivery Exception Time','Customer','Latest Track Time','Ofd times','Driver Name','Launch RTO Time'];
+      grid=res.list.map(function(x){return [x.tracking,x.hub,x.currentHub,F(x.collect),F(x.load),F(x.sign),x.status,x.pkgExc,x.exc,F(x.excTime),x.customer,F(x.latest),x.ofd,x.driver,x.rto===-1?'':F(x.rto)];});
+    }
     var extra=['SLA hours','Deadline','Hours left','Category'].map(t), all=names.concat(extra), hs=hdrStyle();
     all.forEach(function(n,c){ ws[enc(0,c)]=cell(n,c>=names.length?{font:{bold:true,color:{rgb:'FFFFFF'}},fill:fill('C55A11'),border:bd}:hs); });
-    res.list.forEach(function(x,i){ var row=aoa[x.row]||[];
+    res.list.forEach(function(x,i){ var row=grid[i]||[];
       for(var c=0;c<names.length;c++){ var v=row[c]; if(v==null||v==='') continue; ws[enc(i+1,c)]=(typeof v==='number'&&!/(tracking|phone|cellphone|package id|package no)/i.test(names[c]))?{t:'n',v:v}:{t:'s',v:String(v)}; }
       var b=names.length; ws[enc(i+1,b)]={t:'n',v:x.slaH}; ws[enc(i+1,b+1)]={t:'s',v:F(x.deadline)};
       if(x.hoursLeft!=null) ws[enc(i+1,b+2)]={t:'n',v:Math.round(x.hoursLeft*10)/10,s:{fill:fill(hrsFill(x.hoursLeft))}};
       ws[enc(i+1,b+3)]={t:'s',v:catName(x.cat),s:{fill:fill(catFill(x.cat))}}; });
     var w=all.map(function(n,c){ return c>=names.length?(c===names.length+1?17:12):/time|create|collect|load|sign$/i.test(n)?17:/tracking|driver|exception|address|name|hub/i.test(n)?22:12; });
-    finish(ws,res.list.length,all.length-1,w,1,0); XLSX.utils.book_append_sheet(wb,ws,t('Raw'));
+    finish(ws,res.list.length,all.length-1,w,1,0); XLSX.utils.book_append_sheet(wb,ws,t('Data'));
     return wb;
   }
   function noteOf(d,target){
@@ -2848,7 +2863,8 @@ function showStation({snapshot,data}) {
     status.textContent = activeLabel;
     return;
   }
-  const cand = {name:sites[site],data};
+  S.fileName = (snapshot.hub || site) + '_' + snapshot.from + '_' + snapshot.to + '_' + snapshot.version;
+  const cand = {name:sites[site], data, aoa: snapshot.table};
   S.cands = [cand];
   $('nowIn').value = snapshot.asOf;          // V2 "Status as of" = the export moment (SAST)
   if (!rendered) { useSheet(0); rendered = true; }
