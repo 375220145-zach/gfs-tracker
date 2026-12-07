@@ -244,6 +244,39 @@ details.more>summary::-webkit-details-marker{display:none}details.more>summary:b
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 #demoStatus{font-size:13.5px;font-weight:600;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:9px 12px;margin:0 0 12px;line-height:1.45}#demoStatus.demo{color:#92400e;background:#fffbeb;border-color:#fcd34d}#demoStatus.warn{color:#991b1b;background:#fef2f2;border-color:#fecaca}
 .krow.r4x{grid-template-columns:repeat(3,1fr)}.krow.r4x .k .kv{font-size:26px}.k.ind .kv{color:#4338ca}.k.gry .kv{color:#475569}.ksum{grid-column:1/-1;font-size:11.5px;color:var(--mu);margin:-2px 2px 0;line-height:1.5}.ksum b{color:var(--tx2);font-weight:600}.ksum .ok{color:var(--grn);font-weight:600}.ksum .bad{color:var(--red);font-weight:700}
+
+/* ===== simplified view (gh/simplify.py) ===== */
+#skDo{display:none!important}
+#board>#fltrBody{order:1;margin:0}#board>#about{order:5;margin:0}
+.fltr-b{font:inherit;font-size:12.5px;color:var(--tx2);background:#f8fafc;border:1px solid var(--bd);border-radius:8px;padding:5px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%}
+.fltr-b b{color:var(--tx);font-weight:600}.fltr-b:hover{border-color:#a5b4fc;color:var(--ac)}
+.fltr-b .car{color:var(--mu)}.fltr-b.open{background:var(--ac2);border-color:#c7d2fe;color:var(--ac)}
+#fltrBody[hidden]{display:none}
+#fltrBody{display:flex;flex-direction:column;gap:10px}
+#fltrBody .fshp{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#fff;border:1px solid var(--bd);border-radius:var(--r)}
+#fltrBody .fshp label{font-size:12px;color:var(--mu);font-weight:500}
+.dc i.sr{font-style:normal;font-size:11px;font-weight:650;margin-left:5px;white-space:nowrap}
+.dc i.sr.ok{color:#15803d}.dc i.sr.bad{color:#dc2626}.dc i.sr.ip{color:var(--tx)}
+.dc.on i.sr.ok{color:#86efac}.dc.on i.sr.bad{color:#fca5a5}.dc.on i.sr.ip{color:#fff}
+details.about{background:#fff;border:1px solid var(--bd);border-radius:var(--r)}
+details.about>summary{cursor:pointer;list-style:none;font-size:12.5px;font-weight:600;color:var(--tx2);padding:9px 14px;display:flex;align-items:center;gap:8px}
+details.about>summary::-webkit-details-marker{display:none}details.about>summary:before{content:'\25B8';color:var(--mu)}details.about[open]>summary:before{content:'\25BE'}
+details.about>summary:hover{color:var(--ac)}
+.about-b{padding:10px 14px 12px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--bd2)}
+.about .rscope{padding:0;margin:0;background:none;border:0;font-size:12px;color:var(--tx2);order:0}
+.about #aboutSum:empty{display:none}
+.about .ksum{margin:0;padding:0;grid-column:auto;font-size:12px;color:var(--tx2)}
+.about .fu-top{margin:0;padding:0;background:none;border:0;box-shadow:none;display:flex;flex-wrap:wrap;gap:6px 22px}
+.about .fu-scope{padding:0;margin:0;font-size:12px;color:var(--tx2)}
+.fchk{margin-top:6px;border-top:2px solid var(--bd);background:#fafbfc}
+.fchk-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 18px 2px;color:var(--tx2)}.fchk-h .ds{font-size:12px;color:var(--mu);flex:1;min-width:160px}
+.fchk .fgrp{opacity:.92}
+/* bigger arrows / chevrons (about 1.4x) */
+.car{width:24px;height:24px}.car svg{width:17px;height:17px}
+details.more>summary:before,details.about>summary:before{font-size:1.45em;line-height:1;display:inline-block;width:1em;text-align:center}
+.fltr-b .car{font-size:15px;line-height:1}
+.alink{font-size:1.15em}
+@media (max-width:760px){#board>#fltrBody{order:6}#board>#about{order:7}.about .fu-top{display:block}.fchk-h{padding-left:12px;padding-right:12px}}
 </style><style id="skinCss">
 /* ===== SKIN v1 (Claude prototype, 2026-12-07) — presentation only; all ids / data / calc untouched ===== */
 :root{--bg:#f4f5f7;--bd:#e5e7eb;--bd2:#eef0f3;--r:14px;--sh:0 1px 2px rgba(15,23,42,.04),0 2px 8px rgba(15,23,42,.04);--ease:cubic-bezier(.2,.8,.2,1)}
@@ -360,10 +393,9 @@ th{background:#f8fafc;backdrop-filter:blur(4px)}
 <div id="demoStatus" class="note" role="status" aria-live="polite">Open the full link for your hub to view its latest list.</div>
 <div id="out" style="display:none">
   <div id="board">
-    <div class="rscope" id="rScope"></div>
   <div class="card bar">
     <div class="fld"><label>Hub</label><span class="hubv" id="hubName"></span><select id="hubSel" aria-label="Hub" style="display:none"></select></div>
-    <div class="fld"><label>Shipper</label><select id="custSel" aria-label="Shipper"><option value="TEMU" selected>Only TEMU</option><option value="ALL">All shippers (incl. FORDEAL etc.)</option></select></div>
+    <div class="fld"><button type="button" class="fltr-b" id="fltrBtn" aria-expanded="false" aria-controls="fltrBody">Shipper</button></div>
     <div class="fld"><label>SLA</label><input type="number" id="slaIn" aria-label="SLA hours" min="1" step="1"><span class="unit">h</span><span class="hint" id="slaNote"></span></div>
     <div class="fld"><label>Target</label><input type="number" id="tgtIn" aria-label="Target percent" min="1" max="100" step="0.5" value="95"><span class="unit">%</span></div>
     <div class="fld"><label>Status as of</label><input type="datetime-local" id="nowIn" aria-label="Status as of"><button class="btn sm" id="nowBtn">Now</button></div>
@@ -371,13 +403,14 @@ th{background:#f8fafc;backdrop-filter:blur(4px)}
     <div class="sp"></div>
     <button class="btn pri" id="dl"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Download report (.xlsx)</button>
   </div>
-  <div class="card dbar" id="dbar"><div class="dtop"><div class="dlb"><b>Collect date</b><span>one day or all</span></div><div class="dchips" id="dchips"></div><div class="rng" id="rng"></div></div><div id="dq" style="display:none"></div></div>
+  <div id="fltrBody" hidden><div class="fshp"><label>Shipper</label><select id="custSel" aria-label="Shipper"><option value="TEMU" selected>Only TEMU</option><option value="ALL">All shippers (incl. FORDEAL etc.)</option></select></div></div>
+  <div class="card dbar" id="dbar"><div class="dtop"><div class="dlb"><b>Collect date</b></div><div class="dchips" id="dchips"></div><div class="rng" id="rng"></div></div><div id="dq" style="display:none"></div></div>
   <div id="kpis"></div>
   <div id="alerts"></div>
+  <details class="about" id="about"><summary>About this data</summary><div class="about-b"><div class="rscope" id="rScope"></div><div id="aboutSum"></div><div class="card fu-top" id="fuTop"></div><div class="fu-scope" id="fuScope"></div></div></details>
   </div>
-  <div class="card fu-top" id="fuTop"></div>
-  <div class="card sec fu" id="fuSec"><div class="sech"><div class="tabs" id="fuTabs"><button data-f="drv" class="on">Driver follow-up</button><button data-f="wh">Warehouse dispatch</button><button data-f="prev">Previous follow-ups</button></div></div>
-    <div class="fu-scope" id="fuScope"></div><div id="f_drv"></div><div id="f_wh" style="display:none"></div><div id="f_prev" style="display:none"></div></div>
+  <div class="card sec fu" id="fuSec"><div class="sech"><div class="tabs" id="fuTabs"><button data-f="drv" class="on">Driver follow-up</button><button data-f="wh">Warehouse dispatch</button></div></div>
+    <div id="f_drv"></div><div id="f_wh" style="display:none"></div></div>
   <details class="more" id="more"><summary>Lists &amp; more</summary>
   <div class="card sec" id="drvSec" style="display:none"><div class="sech row"><div class="ttl"><span class="tic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>Driver follow-up</h3></div><div class="dsw"><span class="ds">Parcels each driver still has to deliver in time (not signed, not overdue). Most &lt; 24h first. Click a row to see the parcels.</span><span class="dall"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Shows actionable parcels from all collect dates in the file, regardless of the date filter (overdue excluded)</span></div><span class="sp"></span><button class="btn sm" id="cpDrv" aria-label="Copy driver tracking numbers" data-ck="drvAll"></button><button class="btn sm pri" id="cpMsgAll" aria-label="Copy driver follow-ups" data-msg="all"></button></div><div class="tw tall" id="drvTbl"></div></div>
   <div class="card sec"><div class="sech"><h3>By collect date</h3><span class="ds">Still savable = not signed and not overdue. Best = rate if every savable parcel is signed in time.</span></div><div class="tw" id="dayTbl"></div></div>
@@ -2662,9 +2695,6 @@ function run(){
     kcard('blu',ofdL.length,L.kOfd,'<div class="ksplit"><span>'+L.urgS+' <b style="color:var(--red)">'+oc.Urgent+'</b></span><span>'+L.watchS+' <b style="color:var(--amb)">'+oc.Watch+'</b></span><span>'+L.safeS+' <b style="color:var(--grn)">'+oc.Safe+'</b></span><span>'+L.overS+' <b style="color:var(--red)">'+oc.Overdue+'</b></span></div>','#3b82f6','ofd')+
     kcard('red',s.urgent,L.kUrg,L.kUrgS,'#ef4444','urgent')+kcard('amb',s.watch,L.kWatch,L.kWatchS,'#f59e0b','watch')+'</div>'+stCards(r,now,SE,s)+'</div></div>';
   var al=[];
-  if(s.inbound) al.push('<div class="al org"><span class="chip c-org">INBOUND</span><span>'+tr('aInb',{n:s.inbound,a:s.inbNew,b:s.inbFail})+'</span></div>');
-  if(s.urgent) al.push('<div class="al red"><span class="chip c-red">&lt; 24h</span><span>'+tr('aUrg',{n:s.urgent})+'</span></div>');
-  if(s.failed) al.push('<div class="al amb"><span class="chip c-amb">'+esc(L.tFail)+'</span><span>'+tr('aFail',{n:s.failed})+'</span><a href="#" class="alink" data-goto="failed">'+esc(L.aFailGo)+' \u2192</a></div>');
   if(s.noCollect) al.push('<div class="al amb"><span>'+tr('aNoCol',{n:s.noCollect})+'</span></div>');
   $('alerts').innerHTML=al.join('');$('alerts').style.display=al.length?'grid':'none';
   // by day
@@ -2771,7 +2801,7 @@ function rangeText(plain){var av=Object.keys(daysAvail()).sort(),sd=selDays();if
 function renderDbar(){var m=daysAvail(),av=Object.keys(m).sort(),sd=selDays(),w=weeksOf(av),l7=last7(av);
   var q='<button data-dq="all" class="'+(!S.sel?'on':'')+'">'+esc(L.dfAll)+'</button>';
   $('dq').innerHTML=q;
-  $('dchips').innerHTML='<button class="dc all'+(!S.sel?' on':'')+'" data-dq="all">'+esc(L.dfAll)+' <em>'+Object.keys(m).reduce(function(a,d){return a+m[d]},0)+'</em></button><span class="dsep"></span>'+av.map(function(d){return '<button class="dc'+(S.sel&&S.sel[d]?' on':'')+'" data-day="'+d+'"><b>'+p2d(d)+'</b><span>'+esc(wdOf(d))+'</span><em>'+m[d]+'</em></button>'}).join('');
+  $('dchips').innerHTML='<button class="dc all'+(!S.sel?' on':'')+'" data-dq="all">'+esc(L.dfAll)+' <em>'+Object.keys(m).reduce(function(a,d){return a+m[d]},0)+'</em></button><span class="dsep"></span>'+av.map(function(d){return '<button class="dc'+(S.sel&&S.sel[d]?' on':'')+'" data-day="'+d+'"><b>'+p2d(d)+'</b><em>'+m[d]+'</em></button>'}).join('');
   var n=sd.reduce(function(a,d){return a+(m[d]||0)},0);
   $('rng').innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>'+esc(rangeText())+' <i>\u00b7 '+esc(tr('dfParcels',{n:n}))+'</i>'}
 function dateClick(el){var av=Object.keys(daysAvail()).sort(),q=el.getAttribute('data-dq');
@@ -2790,7 +2820,7 @@ function actionOf(d){var a=[];
 function chipN(n,c){return n?'<span class="chip '+c+'">'+n+'</span>':nz(0)}
 function renderDrivers(r){var rows=SlaCore.driverRows(r),SE=S.sets;S.drv=rows;SE.drvAll=[];
   rows.forEach(function(d,i){d.acts=actionOf(d);d.action=d.acts.map(function(x){return x[1]}).join(L.lang==='en'?'; ':'\uff0c');SE['drv:'+i]=d.parcels.map(function(x){return x.tracking});SE.drvAll=SE.drvAll.concat(SE['drv:'+i])});
-  $('cpDrv').innerHTML=CPI+esc(L.copyAllDrv)+' ('+SE.drvAll.length+')';$('cpDrv').disabled=!SE.drvAll.length;var nd=rows.filter(function(d){return !d.none}).length;$('cpMsgAll').innerHTML=CPI+esc(L.copyMsgAll)+' ('+nd+')';$('cpMsgAll').disabled=!nd;
+  $('cpDrv').innerHTML=CPI+'Copy all tracking ('+SE.drvAll.length+')';$('cpDrv').disabled=!SE.drvAll.length;var nd=rows.filter(function(d){return !d.none}).length;$('cpMsgAll').style.display='none';$('cpMsgAll').disabled=true;
   if(!rows.length){$('drvTbl').innerHTML='<div class="empty">'+L.emptyDrv+'</div>';return}
   var h='<table><thead><tr><th style="width:28px"></th><th>'+L.dcDrv+'</th><th class="n">'+L.dcUrg+'</th><th class="n">'+L.dcFail+'</th><th class="n">'+L.dcExc+'</th><th class="n">'+L.dcOfd+'</th><th>'+L.dcMin+'</th><th>'+L.dcAct+'</th><th></th></tr></thead><tbody>';
   rows.forEach(function(d,i){var op=!!S.exp[d.driver];
@@ -2799,7 +2829,7 @@ function renderDrivers(r){var rows=SlaCore.driverRows(r),SE=S.sets;S.drv=rows;SE
     '<td class="n">'+chipN(d.urgent,'c-red')+'</td><td class="n">'+chipN(d.failedN,'c-amb')+'</td><td class="n">'+chipN(d.exc,'c-amb')+'</td><td class="n">'+nz(d.ofd)+'</td>'+
     '<td>'+hrsChip(d.minH)+'<span class="ds2">'+F(d.minDeadline).slice(5)+'</span></td>'+
     '<td class="act">'+d.acts.map(function(x){return '<span class="ai '+x[0]+'">'+esc(x[1])+'</span>'}).join('')+'</td>'+
-    '<td class="ops"><button class="icb" data-ck="drv:'+i+'" title="'+esc(L.copyDrv)+'">'+CPI+'</button>'+(d.none?'':'<button class="btn sm" data-msg="'+i+'">'+esc(L.copyMsg)+'</button>')+'</td></tr>';
+    '<td class="ops"><button class="btn sm" data-ck="drv:'+i+'" title="'+esc(L.copyDrv)+'">'+CPI+'Copy tracking ('+d.parcels.length+')</button></td></tr>';
     if(op){h+='<tr class="dd"><td colspan="9"><div class="subw"><table class="sub"><thead><tr><th>'+L.pTn+'</th><th>'+L.pCol+'</th><th>'+L.pLeft+'</th><th>'+L.pDl+'</th><th>'+L.pSt+'</th><th class="n">'+L.pOfd+'</th><th>'+L.pExc+'</th><th>'+L.pCity+'</th><th>'+L.pPhone+'</th></tr></thead><tbody>'+
       d.parcels.map(function(x){var cd=x.city+(x.district?' / '+x.district:'');return '<tr><td class="tn" data-tn="'+esc(x.tracking)+'" title="'+esc(L.clickOne)+'">'+esc(x.tracking)+'</td><td class="mu num">'+(x.collect==null?'':F(x.collect).slice(5,10))+'</td><td>'+hrsChip(x.hoursLeft)+'</td><td class="mu num">'+F(x.deadline).slice(5)+'</td><td>'+stChip(x.status)+'</td><td class="n">'+esc(x.ofd)+'</td><td style="color:#b91c1c">'+esc(x.exc)+'</td><td class="mu">'+esc(cd)+'</td><td class="mu num">'+esc(x.phone)+'</td></tr>'}).join('')+'</tbody></table></div></td></tr>'}});
   $('drvTbl').innerHTML=h+'</tbody></table>'}
@@ -2857,11 +2887,11 @@ function fuMsg(d){
   lines.push('Follow-up deadline = Collect + '+fuSla()+'.');lines.push('Please reply with the status of each parcel. Thank you.');
   return lines.join('\n')}
 function fuDrvRow(d,i){var op=!!S.fuExp[d.driver.toLowerCase()];
-  var first=d.parcels[0];
+  var first=d.parcels[0];S.sets['fu:drv:'+i]=d.parcels.map(function(x){return x.tracking});
   return '<div class="drow'+(op?' open':'')+'"><div class="drh"><button class="dname" data-fx="'+i+'"><span class="car">'+FU_CAR+'</span><span class="dn">'+esc(d.driver)+'</span><span class="ds2">'+d.total+' parcel(s)</span></button>'+
     '<div class="dcnt"><span class="chip '+(d.overdue?'c-red':'c-gry')+'">Overdue '+d.overdue+'</span><span class="chip '+(d.soon?'c-amb':'c-gry')+'">Due &lt;24h '+d.soon+'</span>'+(d.unknown?'<span class="chip c-gry">Deadline unknown '+d.unknown+'</span>':'')+'</div>'+
     '<div class="dmin"><span class="ds2">Earliest deadline</span><span class="num">'+esc(d.minDeadline==null?'unknown':fuDl(d.minDeadline))+'</span>'+(first?' '+fuUrgChip(first):'')+'</div>'+
-    '<div class="dops"><button class="btn sm pri" data-fmsg="'+i+'">'+CPI+'Copy follow-up</button></div></div>'+
+    '<div class="dops"><button class="btn sm pri" data-ck="fu:drv:'+i+'">'+CPI+'Copy tracking ('+d.parcels.length+')</button></div></div>'+
     (op?'<div class="dpar">'+fuCards(d.parcels,false)+'</div>':'')+'</div>'}
 function renderFU(){
   if(!S.cand)return;
@@ -2873,14 +2903,14 @@ function renderFU(){
     '<div class="ft"><span class="fl">Status as of</span><span class="num">'+esc(F(f.now))+' SAST</span><button class="btn sm" id="fuNow">Recalculate at current time</button></div>';
   var nDrvP=G.driver.length,nOver=G.driver.filter(function(x){return x.urg==='overdue'}).length,nWh=G.dispatchFirst.length+G.dispatchRe.length,nChk=G.handover.length+G.checkStatus.length;
   var tb=document.querySelectorAll('#fuTabs button');
-  tb[0].innerHTML='Driver follow-up<span class="c">'+f.drivers.length+'</span>';tb[1].innerHTML='Warehouse dispatch<span class="c">'+(nWh+nChk)+'</span>';tb[2].innerHTML='Previous follow-ups';
+  tb[0].innerHTML='Driver follow-up<span class="c">'+f.drivers.length+'</span>';tb[1].innerHTML='Warehouse dispatch<span class="c">'+nWh+'</span>';
   Array.prototype.forEach.call(tb,function(b){b.className=b.getAttribute('data-f')===S.fuTab?'on':''});
   $('fuScope').innerHTML='Follow-up scope: <b>all customers, all open parcels in this file</b> with Final Hub = '+esc(fuHubLabel())+' (Collect-date and TEMU filters below do not apply). Follow-up deadline = Collect + '+esc(fuSla())+'. Driver = '+esc(f.driverSource)+'. Source: Puppis export only.';
   // driver tab
   S.sets['fu:drvAll']=G.driver.map(function(x){return x.tracking});
   var h='';
   if(f.drivers.length){
-    h+='<div class="fbulk"><span class="ds">'+f.drivers.length+' driver(s) \u00b7 '+nDrvP+' parcel(s) out for delivery \u00b7 '+nOver+' overdue</span><button class="btn sm" data-fmsg="all">'+CPI+'Copy all follow-ups ('+f.drivers.length+')</button><button class="btn sm" data-ck="fu:drvAll">'+CPI+'Copy tracking ('+nDrvP+')</button></div>';
+    h+='<div class="fbulk"><span class="ds">'+f.drivers.length+' driver(s) \u00b7 '+nDrvP+' parcel(s) out for delivery \u00b7 '+nOver+' overdue</span><button class="btn sm" data-ck="fu:drvAll">'+CPI+'Copy all OFD tracking ('+nDrvP+')</button></div>';
     h+='<div class="dlist">'+f.drivers.map(fuDrvRow).join('')+'</div>';
   }else{
     h+='<div class="fnone"><b>No driver follow-ups right now.</b><span>Warehouse: '+nWh+' to dispatch \u00b7 '+G.handover.length+' handover to check \u00b7 '+(G.checkReturn.length+G.checkDriver.length)+' to check below.</span><button class="btn sm" data-ftab="wh">Open Warehouse dispatch</button></div>';
@@ -2892,13 +2922,11 @@ function renderFU(){
   var w='';
   w+=fuSection('dispatchFirst','First dispatch','In this hub, never dispatched. Sorted by Zone / District.',G.dispatchFirst,false);
   w+=fuSection('dispatchRe','Returned for re-dispatch','Back in this hub after a failed attempt. Not on the old driver\u2019s list.',G.dispatchRe,true);
-  w+=fuSection('handover','Check handover','Final Hub is this hub but it is still upstream / loaded, or Current Hub is missing.',G.handover,false);
-  if(G.checkStatus.length) w+=fuSection('checkStatus','Check status','Status not recognised for follow-up.',G.checkStatus,true);
+  w+='<div class="fchk"><div class="fchk-h"><b>To check (not counted above)</b><span class="chip c-gry">'+nChk+'</span><span class="ds">Not in the dispatch count: look where these are, they are not waiting here to be sent out.</span></div>'+fuSection('handover','Check handover','Final Hub is this hub but it is still upstream / loaded, or Current Hub is missing.',G.handover,false)+(G.checkStatus.length?fuSection('checkStatus','Check status','Status not recognised for follow-up.',G.checkStatus,true):'')+'</div>';
   S.sets['fu:signedTbc']=G.signedTbc.map(function(x){return x.tracking});
   w+='<div class="fgrp"><div class="fgh"><b>Removed from queues</b><span class="ds">Signed '+G.signed.length+' \u00b7 <span class="chip c-amb">Signed, on-time TBC '+G.signedTbc.length+'</span> (SIGN without a sign time \u2013 counted as pending in the report, not on time) \u00b7 RTO '+G.rto.length+'</span>'+(G.signedTbc.length?'<button class="btn sm" data-ck="fu:signedTbc">'+CPI+'Copy TBC tracking ('+G.signedTbc.length+')</button>':'')+'</div>'+(G.signedTbc.length?fuCards(G.signedTbc,true):'')+'</div>';
   $('f_wh').innerHTML=w;
-  $('f_prev').innerHTML='<div class="fnone"><b>Previous follow-ups \u2013 coming in next version.</b><span>Comparing with yesterday\u2019s list and \u201cContacted\u201d notes are planned for phase 2.</span></div>';
-  ['drv','wh','prev'].forEach(function(k){$('f_'+k).style.display=k===S.fuTab?'block':'none'});
+  ['drv','wh'].forEach(function(k){$('f_'+k).style.display=k===S.fuTab?'block':'none'});
   // report scope label
   var hasC=f.hasCustomer;
   $('rScope').innerHTML='Report scope: '+(hasC?'Shipper = <b>'+(S.cust==='ALL'?'All shippers':'Only TEMU')+'</b>':'<b>TEMU filter: scope unknown</b> (no Customer column \u2013 report includes every parcel)')+' \u00b7 Collect dates: <b>'+esc(rangeText(true)||'All dates')+'</b> \u00b7 SIGN without a sign time counts as pending (on-time TBC: '+(S.res&&S.res.summary.signTbc||0)+').';
@@ -2913,6 +2941,35 @@ document.addEventListener('click',function(e){var t=e.target;if(!t.closest)retur
 },true);
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='fuHub'){$('hubSel').value=e.target.value;setHub(e.target.value)}});
 var _runV1=run;run=function(){_runV1();renderFU()};
+/* ===== simplified view (gh/simplify.py): display only ===== */
+(function(){
+  var btn=$('fltrBtn'),body=$('fltrBody');
+  function upF(){if(!btn)return;
+    btn.innerHTML='Shipper: <b>'+esc(S.cust==='ALL'?'All shippers':'Only TEMU')+'</b><span class="car">'+(btn.classList.contains('open')?'\u25b4':'\u25be')+'</span>'}
+  if(btn&&body){btn.onclick=function(){var o=body.hasAttribute('hidden');if(o)body.removeAttribute('hidden');else body.setAttribute('hidden','');
+    btn.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');upF()};
+    var _rf=renderFU;renderFU=function(){_rf();upF()};upF()}
+  if(typeof stCards==='function'){var _stc=stCards;stCards=function(){var h=_stc.apply(this,arguments),k='<div class="ksum" id="stSum">',i=h.lastIndexOf(k),b=document.getElementById('aboutSum');
+    if(i<0||!b||h.slice(-12)!=='</div></div>')return h;
+    b.innerHTML='<div class="ksum" id="stSumA">'+h.slice(i+k.length,h.length-12)+'</div>';return h.slice(0,i)+'</div>'}}
+  /* on-time rate per Collect-date chip: the hero pipeline of run() with only that date selected (no rate on the All chip) */
+  var rc={key:null,v:{}};
+  /* window closed = end of that Collect date (23:59:59 SAST wall time) + SLA hours is not after the as-of time */
+  function closed(d,now,slaH){if(slaH==null)return false;var a=d.split('-');return Date.UTC(+a[0],+a[1]-1,+a[2],23,59,59)+slaH*36e5<=now}
+  function rateFor(sel,now){return SlaCore.evaluate(SlaCore.filterCust(SlaCore.filterDays(S.cand.data,sel),S.cust),S.hub,S.sla,now).summary.rate}
+  if(typeof renderDbar==='function'){var _rd=renderDbar;renderDbar=function(){_rd.apply(this,arguments);
+    try{var now=nowVal(),tgt=(+$('tgtIn').value||95)/100,key=[S.cust,S.hub,now,JSON.stringify(S.sla),S.cand.fileName||'',S.cand.data.records.length].join('|');
+      if(rc.key!==key||rc.data!==S.cand.data){rc={key:key,data:S.cand.data,v:{}}}
+      var slaH=S.hub!=='ALL'&&S.sla[S.hub]!=null?+S.sla[S.hub]:null;
+      Array.prototype.forEach.call(document.querySelectorAll('#dchips [data-day]'),function(c){var d=c.getAttribute('data-day');
+        if(!(d in rc.v)){var sel={};sel[d]=1;rc.v[d]=rateFor(sel,now)}
+        var r=rc.v[d];if(r==null||!isFinite(r))return;
+        var cl=closed(d,now,slaH);
+        var i=document.createElement('i');i.className='sr '+(cl?(r>=tgt?'ok':'bad'):'ip');i.textContent=pct(r);
+        i.title='On-time rate for '+d+' (same as the main rate when only this date is selected)'+(cl?'':' \u2013 SLA window still open, rate can still change');
+        c.appendChild(i)})}
+    catch(e){window.__srErr=String(e)}}}
+})();
 
 const sites = {
   'soweto': 'GFS SOWETO Hub',
