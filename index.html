@@ -243,6 +243,7 @@ details.more>summary::-webkit-details-marker{display:none}details.more>summary:b
 :focus-visible{outline:2px solid #245f9e;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 #demoStatus{font-size:13.5px;font-weight:600;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:9px 12px;margin:0 0 12px;line-height:1.45}#demoStatus.demo{color:#92400e;background:#fffbeb;border-color:#fcd34d}#demoStatus.warn{color:#991b1b;background:#fef2f2;border-color:#fecaca}
+.krow.r4x{grid-template-columns:repeat(3,1fr)}.krow.r4x .k .kv{font-size:26px}.k.ind .kv{color:#4338ca}.k.gry .kv{color:#475569}.ksum{grid-column:1/-1;font-size:11.5px;color:var(--mu);margin:-2px 2px 0;line-height:1.5}.ksum b{color:var(--tx2);font-weight:600}.ksum .ok{color:var(--grn);font-weight:600}.ksum .bad{color:var(--red);font-weight:700}
 </style></head><body>
 <header class="top"><div class="in">
   <div class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg></div>
@@ -2485,6 +2486,38 @@ function setHub(h){
 }
 function nowVal(){var v=$('nowIn').value;var t=v?SlaCore.parseTime(v.replace('T',' ')):null;return t==null?SlaCore.nowWall():t}
 var CPI='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+function stCards(r,now,SE,s){
+  var HR=36e5,ch=r.chase,tn=function(l){return l.map(function(x){return x.tracking})};
+  var B={inb:[],ofd:[],load:[],ns:[],oth:[]};
+  ch.forEach(function(x){var st=x.status;
+    if(x.inbound)B.inb.push(x);else if(st==='OFD')B.ofd.push(x);else if(st==='LOAD')B.load.push(x);
+    else if(st==='NOT_SIGNED')B.ns.push(x);else B.oth.push(x);});
+  SE.stLoad=tn(B.load);SE.stNs=tn(B.ns);SE.stOth=tn(B.oth);
+  var sum=B.inb.length+B.ofd.length+B.load.length+B.ns.length+B.oth.length;
+  S.stBuckets={open:s.open,chase:ch.length,inb:B.inb.length,ofd:B.ofd.length,load:B.load.length,ns:B.ns.length,oth:B.oth.length,sum:sum};
+  function sp(lbl,n,col,title){return '<span'+(title?' title="'+esc(title)+'"':'')+'>'+lbl+' <b'+(col?' style="color:'+col+'"':'')+'>'+n+'</b></span>'}
+  function cut(v){v=v||'(no reason)';return v.length>22?v.slice(0,21)+'\u2026':v}
+  // In transit: loaded, no station inbound yet
+  var old=null,o24=0,noT=0,reL=0;B.load.forEach(function(x){if(x.load==null){noT++;}else{if(old==null||x.load<old)old=x.load;if(now-x.load>24*HR)o24++;}if(x.attempts>=1)reL++;});
+  var subL=B.load.length?'<div class="ksplit">'+sp('Loaded &gt; 24h ago',o24,o24?'var(--red)':null)+(old!=null?sp('oldest',F(old).slice(5),null):'')+(noT?sp('no load time',noT,null):'')+(reL?sp('after failed attempt',reL,'var(--amb)'):'')+'</div>':'not signed, loaded, not inbound at the hub yet';
+  // Failed attempt, not back in warehouse: by Delivery Exception
+  var rc={};B.ns.forEach(function(x){var k=x.exc||'';rc[k]=(rc[k]||0)+1});
+  var rk=Object.keys(rc).sort(function(a,b){return rc[b]-rc[a]||(a<b?-1:1)}),subN;
+  if(!B.ns.length)subN='failed attempt, not scanned back in';
+  else{var rest=rk.slice(2).reduce(function(a,k){return a+rc[k]},0);
+    subN='<div class="ksplit">'+rk.slice(0,2).map(function(k){return sp(esc(cut(k)),rc[k],'var(--amb)',k||'(no reason)')}).join('')+(rest?sp('other reasons',rest,null,rk.slice(2).map(function(k){return (k||'(no reason)')+' '+rc[k]}).join(', ')):'')+'</div>';}
+  // Other statuses (DISPATCH, LOST, blank, anything new)
+  var oc2={};B.oth.forEach(function(x){var k=x.status||'(blank)';oc2[k]=(oc2[k]||0)+1});
+  var ok2=Object.keys(oc2).sort(function(a,b){return oc2[b]-oc2[a]||(a<b?-1:1)});
+  var subO=B.oth.length?'<div class="ksplit">'+ok2.map(function(k){return sp(esc(k),oc2[k],null)}).join('')+'</div>':'DISPATCH, LOST etc. \u2013 none';
+  var good=sum===s.open&&ch.length===s.open;
+  return '<div class="krow r4x">'+
+    kcard('ind',B.load.length,'In transit (loaded, not arrived)',subL,'#6366f1','stLoad')+
+    kcard('amb',B.ns.length,'Failed attempt, not back in warehouse',subN,'#d97706','stNs')+
+    kcard('gry',B.oth.length,'Other status',subO,'#94a3b8','stOth')+
+    '<div class="ksum" id="stSum">'+L.legSave+' <b>'+s.open+'</b> = in warehouse <b>'+B.inb.length+'</b> + out for delivery (in time) <b>'+B.ofd.length+'</b> + in transit <b>'+B.load.length+'</b> + failed attempt <b>'+B.ns.length+'</b> + other <b>'+B.oth.length+'</b> '+
+    (good?'<span class="ok">\u2713</span>':'<span class="bad">\u2260 '+sum+' \u2013 check</span>')+'</div></div>';
+}
 function kcard(cls,n,l,sub,dot,key){return '<div class="card k '+cls+(n?'':' zero')+'"'+(key&&n?' data-pk="'+key+'" data-lbl="'+esc(l)+'" data-dot="'+dot+'"':'')+'>'+(key&&n?'<span class="cpi">'+CPI+'</span>':'')+'<div class="kl"><span class="kd" style="background:'+dot+'"></span>'+l+'</div><div class="kv">'+n+'</div><div class="ks">'+sub+'</div></div>'}
 function slaText(){if(S.hub!=='ALL')return S.sla[S.hub]+L.hours;var m={};S.res.list.forEach(function(x){m[SlaCore.hubShort(x.hub)]=x.slaH});return Object.keys(m).map(function(k){return k+' '+m[k]+L.hours}).join(', ')}
 function note(d,tgt){var n=SlaWriter.noteOf(d,tgt);
@@ -2523,7 +2556,7 @@ function run(){
     '<div class="krow r4"><div class="kgl"><span>'+L.grpTodo+'</span><i>'+L.grpTodoS+'</i></div>'+
     kcard('org',s.inbound,L.kInb,'<div class="ksplit"><span'+(s.inbNew?' class="ck" data-ck="inbNew" title="'+esc(L.clickCopy)+'"':'')+'>'+L.inbNewS+' <b style="color:var(--org)">'+s.inbNew+'</b></span><span'+(s.inbFail?' class="ck" data-ck="inbFail" title="'+esc(L.clickCopy)+'"':'')+'>'+L.inbFailS+' <b style="color:var(--amb)">'+s.inbFail+'</b></span></div>','#f97316','inbound')+
     kcard('blu',ofdL.length,L.kOfd,'<div class="ksplit"><span>'+L.urgS+' <b style="color:var(--red)">'+oc.Urgent+'</b></span><span>'+L.watchS+' <b style="color:var(--amb)">'+oc.Watch+'</b></span><span>'+L.safeS+' <b style="color:var(--grn)">'+oc.Safe+'</b></span><span>'+L.overS+' <b style="color:var(--red)">'+oc.Overdue+'</b></span></div>','#3b82f6','ofd')+
-    kcard('red',s.urgent,L.kUrg,L.kUrgS,'#ef4444','urgent')+kcard('amb',s.watch,L.kWatch,L.kWatchS,'#f59e0b','watch')+'</div></div></div>';
+    kcard('red',s.urgent,L.kUrg,L.kUrgS,'#ef4444','urgent')+kcard('amb',s.watch,L.kWatch,L.kWatchS,'#f59e0b','watch')+'</div>'+stCards(r,now,SE,s)+'</div></div>';
   var al=[];
   if(s.inbound) al.push('<div class="al org"><span class="chip c-org">INBOUND</span><span>'+tr('aInb',{n:s.inbound,a:s.inbNew,b:s.inbFail})+'</span></div>');
   if(s.urgent) al.push('<div class="al red"><span class="chip c-red">&lt; 24h</span><span>'+tr('aUrg',{n:s.urgent})+'</span></div>');
