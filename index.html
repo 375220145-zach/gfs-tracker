@@ -277,6 +277,12 @@ details.more>summary:before,details.about>summary:before{font-size:1.45em;line-h
 .fltr-b .car{font-size:15px;line-height:1}
 .alink{font-size:1.15em}
 @media (max-width:760px){#board>#fltrBody{order:6}#board>#about{order:7}.about .fu-top{display:block}.fchk-h{padding-left:12px;padding-right:12px}}
+
+/* ===== group copy buttons (gh/groupcopy.py) ===== */
+.gcp{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-left:3px;padding:0;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--mu);cursor:pointer;vertical-align:middle}
+.gcp:hover,.gcp:focus-visible{background:var(--ac2);border-color:#c7d2fe;color:var(--ac)}
+.gcp svg{width:14px;height:14px}
+.chip.c-hand{background:#eef2ff;color:#3730a3;border-color:#c7d2fe;font-weight:700}
 </style><style id="skinCss">
 /* ===== SKIN v1 (Claude prototype, 2026-12-07) — presentation only; all ids / data / calc untouched ===== */
 :root{--bg:#f4f5f7;--bd:#e5e7eb;--bd2:#eef0f3;--r:14px;--sh:0 1px 2px rgba(15,23,42,.04),0 2px 8px rgba(15,23,42,.04);--ease:cubic-bezier(.2,.8,.2,1)}
@@ -2676,7 +2682,7 @@ function run(){
   ['Urgent','Watch','Safe'].forEach(function(c){SE[c.toLowerCase()]=tn(r.chase.filter(function(x){return x.cat===c}))});
   SE.inbound=tn(r.chase.filter(function(x){return x.inbound}));SE.inbNew=tn(r.chase.filter(function(x){return x.inbNew}));SE.inbFail=tn(r.chase.filter(function(x){return x.inbFail}));
   var ofdL=r.chase.concat(r.overdue).filter(function(x){return x.status==='OFD'});SE.ofd=tn(ofdL);
-  var oc={Urgent:0,Watch:0,Safe:0,Overdue:0};ofdL.forEach(function(x){oc[x.cat]++});
+  var oc={Urgent:0,Watch:0,Safe:0,Overdue:0};ofdL.forEach(function(x){oc[x.cat]++});['Urgent','Watch','Safe','Overdue'].forEach(function(c){SE['ofd:'+c]=tn(ofdL.filter(function(x){return x.cat===c}))});
   renderDbar();
   r.chase.concat(r.overdue).forEach(function(x){if(x.collect==null)return;['d:'+SlaCore.dayOf(x.collect),'w:'+SlaCore.weekOf(x.collect)].forEach(function(k){
     var t=x.open?'open':'overdue';(SE[k+':'+t]=SE[k+':'+t]||[]).push(x.tracking);if(x.inbound&&x.open)(SE[k+':inbound']=SE[k+':inbound']||[]).push(x.tracking)})});
@@ -2691,8 +2697,8 @@ function run(){
     '<div class="krow r3"><div class="kgl"><span>'+L.grpDone+'</span><i>'+L.grpDoneS+'</i></div>'+
     kcard('red',s.late+s.overdue,L.kAllLate,'<div class="ksplit"><span>'+L.kAllLateSa+' <b style="color:var(--amb)">'+s.late+'</b></span><span>'+L.kAllLateSb+' <b style="color:var(--red)">'+s.overdue+'</b></span>'+(s.rto?'<span>'+L.rto+' <b>'+s.rto+'</b></span>':'')+'</div>','#b91c1c','allLate')+kcard('amb',s.late,L.kLate,L.kLateS,'#f59e0b','late')+kcard('red',s.overdue,L.kOver,L.kOverS,'#dc2626','overdue')+'</div>'+
     '<div class="krow r4"><div class="kgl"><span>'+L.grpTodo+'</span><i>'+L.grpTodoS+'</i></div>'+
-    kcard('org',s.inbound,L.kInb,'<div class="ksplit"><span'+(s.inbNew?' class="ck" data-ck="inbNew" title="'+esc(L.clickCopy)+'"':'')+'>'+L.inbNewS+' <b style="color:var(--org)">'+s.inbNew+'</b></span><span'+(s.inbFail?' class="ck" data-ck="inbFail" title="'+esc(L.clickCopy)+'"':'')+'>'+L.inbFailS+' <b style="color:var(--amb)">'+s.inbFail+'</b></span></div>','#f97316','inbound')+
-    kcard('blu',ofdL.length,L.kOfd,'<div class="ksplit"><span>'+L.urgS+' <b style="color:var(--red)">'+oc.Urgent+'</b></span><span>'+L.watchS+' <b style="color:var(--amb)">'+oc.Watch+'</b></span><span>'+L.safeS+' <b style="color:var(--grn)">'+oc.Safe+'</b></span><span>'+L.overS+' <b style="color:var(--red)">'+oc.Overdue+'</b></span></div>','#3b82f6','ofd')+
+    kcard('org',s.inbound,L.kInb,'<div class="ksplit"><span'+(s.inbNew?' class="ck" data-ck="inbNew" title="'+esc(L.clickCopy)+'"':'')+'>'+L.inbNewS+' <b style="color:var(--org)">'+s.inbNew+'</b>'+gcb('inbNew',s.inbNew)+'</span><span'+(s.inbFail?' class="ck" data-ck="inbFail" title="'+esc(L.clickCopy)+'"':'')+'>'+L.inbFailS+' <b style="color:var(--amb)">'+s.inbFail+'</b>'+gcb('inbFail',s.inbFail)+'</span></div>','#f97316','inbound')+
+    kcard('blu',ofdL.length,L.kOfd,'<div class="ksplit"><span>'+L.urgS+' <b style="color:var(--red)">'+oc.Urgent+'</b>'+gcb('ofd:Urgent',oc.Urgent)+'</span><span>'+L.watchS+' <b style="color:var(--amb)">'+oc.Watch+'</b>'+gcb('ofd:Watch',oc.Watch)+'</span><span>'+L.safeS+' <b style="color:var(--grn)">'+oc.Safe+'</b>'+gcb('ofd:Safe',oc.Safe)+'</span><span>'+L.overS+' <b style="color:var(--red)">'+oc.Overdue+'</b>'+gcb('ofd:Overdue',oc.Overdue)+'</span></div>','#3b82f6','ofd')+
     kcard('red',s.urgent,L.kUrg,L.kUrgS,'#ef4444','urgent')+kcard('amb',s.watch,L.kWatch,L.kWatchS,'#f59e0b','watch')+'</div>'+stCards(r,now,SE,s)+'</div></div>';
   var al=[];
   if(s.noCollect) al.push('<div class="al amb"><span>'+tr('aNoCol',{n:s.noCollect})+'</span></div>');
@@ -2888,8 +2894,8 @@ function fuMsg(d){
   return lines.join('\n')}
 function fuDrvRow(d,i){var op=!!S.fuExp[d.driver.toLowerCase()];
   var first=d.parcels[0];S.sets['fu:drv:'+i]=d.parcels.map(function(x){return x.tracking});
-  return '<div class="drow'+(op?' open':'')+'"><div class="drh"><button class="dname" data-fx="'+i+'"><span class="car">'+FU_CAR+'</span><span class="dn">'+esc(d.driver)+'</span><span class="ds2">'+d.total+' parcel(s)</span></button>'+
-    '<div class="dcnt"><span class="chip '+(d.overdue?'c-red':'c-gry')+'">Overdue '+d.overdue+'</span><span class="chip '+(d.soon?'c-amb':'c-gry')+'">Due &lt;24h '+d.soon+'</span>'+(d.unknown?'<span class="chip c-gry">Deadline unknown '+d.unknown+'</span>':'')+'</div>'+
+  return '<div class="drow'+(op?' open':'')+'"><div class="drh"><button class="dname" data-fx="'+i+'"><span class="car">'+FU_CAR+'</span><span class="dn">'+esc(d.driver)+'</span></button>'+
+    '<div class="dcnt"><span class="chip c-hand" title="Parcels currently listed under this driver">In hand '+d.total+'</span><span class="chip '+(gcw(d)?'c-amb':'c-gry')+'" title="Deadline in 24-48 hours">Watch '+gcw(d)+'</span><span class="chip '+(d.soon?'c-red':'c-gry')+'" title="Deadline within 24 hours">Urgent '+d.soon+'</span>'+(d.unknown?'<span class="chip c-gry">Deadline unknown '+d.unknown+'</span>':'')+'</div>'+
     '<div class="dmin"><span class="ds2">Earliest deadline</span><span class="num">'+esc(d.minDeadline==null?'unknown':fuDl(d.minDeadline))+'</span>'+(first?' '+fuUrgChip(first):'')+'</div>'+
     '<div class="dops"><button class="btn sm pri" data-ck="fu:drv:'+i+'">'+CPI+'Copy tracking ('+d.parcels.length+')</button></div></div>'+
     (op?'<div class="dpar">'+fuCards(d.parcels,false)+'</div>':'')+'</div>'}
@@ -2941,6 +2947,10 @@ document.addEventListener('click',function(e){var t=e.target;if(!t.closest)retur
 },true);
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='fuHub'){$('hubSel').value=e.target.value;setHub(e.target.value)}});
 var _runV1=run;run=function(){_runV1();renderFU()};
+/* ===== group copy buttons (gh/groupcopy.py): display only ===== */
+/* Watch on a driver row = deadline 24-48h left, the OFD card's Watch rule (classify: 24 <= hoursLeft < 48) */
+function gcw(d){var n=0;d.parcels.forEach(function(x){if(x.hoursLeft!=null&&x.hoursLeft>=24&&x.hoursLeft<48)n++});return n}
+function gcb(k,n){return n?'<button type="button" class="gcp" data-ck="'+k+'" title="Copy these '+n+' tracking numbers" aria-label="Copy '+n+' tracking numbers">'+CPI+'</button>':''}
 /* ===== simplified view (gh/simplify.py): display only ===== */
 (function(){
   var btn=$('fltrBtn'),body=$('fltrBody');
