@@ -3018,7 +3018,7 @@ window.__wvCand=function(name,snapshot,data){
     S.sel=selOf(w);S.wk=w.name;S.exp={};run()},true);
 })();
 /* ===== popover grouped by driver (gh/drivergroup.py): display only ===== */
-var DGK={urgent:1,watch:1,safe:1,ofd:1,'ofd:Urgent':1,'ofd:Watch':1,'ofd:Safe':1,'ofd:Overdue':1},DGW=460,DGUN='\u672a\u5206\u914d\u53f8\u673a';
+var DGK={urgent:1,watch:1,safe:1,ofd:1,'ofd:Urgent':1,'ofd:Watch':1,'ofd:Safe':1,'ofd:Overdue':1},DGW=460,DGUN='Unassigned';
 function dgGroups(list){
   var tm={};((S.res&&S.res.chase)||[]).concat((S.res&&S.res.overdue)||[]).forEach(function(x){tm[x.tracking]=x});
   var g={},un=[];
