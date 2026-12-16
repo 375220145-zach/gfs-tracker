@@ -306,6 +306,9 @@ details.more>summary:before,details.about>summary:before{font-size:1.45em;line-h
 #pop .dgl span.hl i.hot{color:var(--red)}
 
 /* ===== week view (gh/weekview.py) ===== */
+/* 14 Collect dates on the first line; the two week buttons sit on a second line */
+.dchips{flex-wrap:wrap!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;row-gap:6px}
+.dchips .wkbr{flex-basis:100%;height:0}
 .dc.dcw{gap:6px}.dc.dcw .wkl{font-size:11px;color:var(--mu);font-weight:500}
 .dc.dcw.on .wkl{color:inherit}
 
@@ -2822,7 +2825,7 @@ function wdOf(d){var a=d.split('-');return L.wd[new Date(Date.UTC(+a[0],+a[1]-1,
 function daysAvail(){var m={};SlaCore.filterCust(S.cand.data,S.cust).records.forEach(function(x){if(x.collect==null)return;if(S.hub!=='ALL'&&x.hub!==S.hub)return;var d=SlaCore.dayOf(x.collect);m[d]=(m[d]||0)+1});return m}
 function weeksOf(days){var w={};days.forEach(function(d){var a=d.split('-'),k=SlaCore.weekOf(Date.UTC(+a[0],+a[1]-1,+a[2]));(w[k]=w[k]||[]).push(d)});return w}
 function last7(days){if(!days.length)return [];var a=days[days.length-1].split('-'),end=Date.UTC(+a[0],+a[1]-1,+a[2]),st=end-6*864e5;return days.filter(function(d){var b=d.split('-'),t=Date.UTC(+b[0],+b[1]-1,+b[2]);return t>=st&&t<=end})}
-function selDays(){var av=Object.keys(daysAvail()).sort();return S.sel?av.filter(function(d){return S.sel[d]}):av}
+function selDays(){var av=Object.keys(daysAvail()).sort();if(!S.sel)return av;var ks=Object.keys(S.sel).sort();return ks.length?ks:av}
 function sameSet(a,b){if(a.length!==b.length)return false;for(var i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true}
 function rangeText(plain){var av=Object.keys(daysAvail()).sort(),sd=selDays();if(!sd.length)return '';
   var wk=weeksOf(sd),wks=Object.keys(wk),allW=weeksOf(av),contig=true;
@@ -2836,8 +2839,8 @@ function rangeText(plain){var av=Object.keys(daysAvail()).sort(),sd=selDays();if
 function renderDbar(){var m=daysAvail(),av=Object.keys(m).sort(),sd=selDays(),w=weeksOf(av),l7=last7(av);
   var q='<button data-dq="all" class="'+(!S.sel?'on':'')+'">'+esc(L.dfAll)+'</button>';
   $('dq').innerHTML=q;
-  $('dchips').innerHTML='<button class="dc all'+(!S.sel?' on':'')+'" data-dq="all">'+esc(L.dfAll)+' <em>'+Object.keys(m).reduce(function(a,d){return a+m[d]},0)+'</em></button><span class="dsep"></span>'+av.map(function(d){return '<button class="dc'+(S.sel&&S.sel[d]?' on':'')+'" data-day="'+d+'"><b>'+p2d(d)+'</b><em>'+m[d]+'</em></button>'}).join('');
-  var n=sd.reduce(function(a,d){return a+(m[d]||0)},0);
+  $('dchips').innerHTML='<button class="dc all'+(!S.sel?' on':'')+'" data-dq="all">'+esc(L.dfAll)+' <em>'+Object.keys(m).reduce(function(a,d){return a+m[d]},0)+'</em></button><span class="dsep"></span>'+(function(mm){return Object.keys(mm).sort().map(function(d){return '<button class="dc'+(S.sel&&S.sel[d]?' on':'')+'" data-day="'+d+'"><b>'+p2d(d)+'</b><em>'+mm[d]+'</em></button>'}).join('')})(window.__wvDayMap?window.__wvDayMap(m):m);
+  var mm=window.__wvDayMap?window.__wvDayMap(m):m,n=sd.reduce(function(a,d){return a+(mm[d]||0)},0);
   $('rng').innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>'+esc(rangeText())+' <i>\u00b7 '+esc(tr('dfParcels',{n:n}))+'</i>'}
 function dateClick(el){var av=Object.keys(daysAvail()).sort(),q=el.getAttribute('data-dq');
   if(q){var set=null;if(q==='last7')set=last7(av);else if(q.indexOf('w:')===0)set=weeksOf(av)[q.slice(2)];
@@ -2978,6 +2981,11 @@ document.addEventListener('change',function(e){if(e.target&&e.target.id==='fuHub
 var _runV1=run;run=function(){_runV1();renderFU()};
 /* ===== week view (gh/weekview.py): display only ===== */
 /* 8-day set = what the page counts today; 14-day set only serves a date/week selection */
+window.__wvDayMap=function(m){
+  if(!S.cand||!S.cand.full)return m;
+  var o={};
+  SlaCore.filterCust(S.cand.full,S.cust).records.forEach(function(x){if(x.collect==null)return;if(S.hub!=='ALL'&&x.hub!==S.hub)return;var d=SlaCore.dayOf(x.collect);o[d]=(o[d]||0)+1});
+  return o};
 window.__wvCut=function(snapshot){var d0=snapshot.asOf.slice(0,10).split('-'),cut=SlaCore.dayOf(Date.UTC(+d0[0],+d0[1]-1,+d0[2])-7*864e5);return snapshot.from>cut?snapshot.from:cut};
 window.__wvCand=function(name,snapshot,data){
   var d0=snapshot.asOf.slice(0,10).split('-'),cut=SlaCore.dayOf(Date.UTC(+d0[0],+d0[1]-1,+d0[2])-7*864e5);
@@ -3004,8 +3012,8 @@ window.__wvCand=function(name,snapshot,data){
         if(!n)return;any=true;var rt=r.summary.rate,cl=slaH!=null&&w.sun+(23*36e5+59*6e4+59e3)+slaH*36e5<=now;
         h+='<button class="dc dcw'+(S.wk===w.name?' on':'')+'" data-wk="'+w.name+'" title="'+esc(w.name+' = '+w.days[0]+' ~ '+w.days[6]+' (Mon-Sun)'+(cl?'':' \u2013 SLA window still open, rate can still change'))+'"><b>'+w.name+'</b><em>'+n+'</em>'+
           (rt==null||!isFinite(rt)?'':'<i class="sr '+(cl?(rt>=tgt?'ok':'bad'):'ip')+'">'+pct(rt)+'</i>')+'</button>'});
-      var box=$('dchips'),sep=box&&box.querySelector('.dsep');
-      if(any&&sep)sep.insertAdjacentHTML('afterend',h+'<span class="dsep"></span>');
+      var box=$('dchips');
+      if(any&&box)box.insertAdjacentHTML('beforeend','<span class="wkbr"></span>'+h);
       if(S.wk){Array.prototype.forEach.call(box.querySelectorAll('.dc[data-day].on'),function(c){c.classList.remove('on')});
         var cw2=W.filter(function(w){return w.name===S.wk})[0],rn=$('rng'),i=rn.innerHTML.indexOf('</svg>'),
           n2=SlaCore.filterCust(SlaCore.filterDays(S.cand.data,S.sel),S.cust).records.filter(function(x){return S.hub==='ALL'||x.hub===S.hub}).length;
