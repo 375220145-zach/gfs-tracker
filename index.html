@@ -3003,6 +3003,15 @@ window.__wvCand=function(name,snapshot,data){
     return [['\u4e0a\u5468',mon-7*864e5],['\u672c\u5468',mon]].map(function(q){var w={lbl:q[0],mon:q[1],name:SlaCore.weekOf(q[1]),days:[]};
       for(var i=0;i<7;i++)w.days.push(SlaCore.dayOf(q[1]+i*864e5));w.sun=q[1]+6*864e5;return w})}
   function selOf(w){var s={};w.days.forEach(function(d){s[d]=1});return s}
+  var _runW=run;
+  run=function(){
+    if(!S.sel&&S.cand){
+      var W0=weeks(),pick=W0[1];
+      var nOf=function(w){return SlaCore.filterCust(SlaCore.filterDays(S.cand.data,selOf(w)),S.cust).records.filter(function(x){return S.hub==='ALL'||x.hub===S.hub}).length};
+      if(pick&&!nOf(pick)&&W0[0]&&nOf(W0[0]))pick=W0[0];
+      if(pick){S.sel=selOf(pick);S.wk=pick.name}
+    }
+    return _runW.apply(this,arguments)};
   var _rd=renderDbar;
   renderDbar=function(){_rd.apply(this,arguments);
     try{
@@ -3015,6 +3024,7 @@ window.__wvCand=function(name,snapshot,data){
         h+='<button class="dc dcw'+(S.wk===w.name?' on':'')+'" data-wk="'+w.name+'" title="'+esc(w.name+' = '+w.days[0]+' ~ '+w.days[6]+' (Mon-Sun)'+(cl?'':' \u2013 SLA window still open, rate can still change'))+'"><b>'+w.name+'</b><span class="wkr">\u00b7 '+w.days[0].slice(5)+'~'+w.days[6].slice(5)+'</span><em>'+n+'</em>'+
           (rt==null||!isFinite(rt)?'':'<i class="sr '+(cl?(rt>=tgt?'ok':'bad'):'ip')+'">'+pct(rt)+'</i>')+'</button>'});
       var box=$('dchips');
+      if(box){var ab=box.querySelector('.dc.all');if(ab){var sep=ab.nextElementSibling;ab.remove();if(sep&&sep.classList.contains('dsep'))sep.remove()}}
       if(any&&box)box.insertAdjacentHTML('beforeend','<span class="wkbr"></span>'+h);
       if(S.wk){Array.prototype.forEach.call(box.querySelectorAll('.dc[data-day].on'),function(c){c.classList.remove('on')});
         var cw2=W.filter(function(w){return w.name===S.wk})[0],rn=$('rng'),i=rn.innerHTML.indexOf('</svg>'),
