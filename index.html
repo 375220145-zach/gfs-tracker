@@ -283,6 +283,35 @@ details.more>summary:before,details.about>summary:before{font-size:1.45em;line-h
 .gcp:hover,.gcp:focus-visible{background:var(--ac2);border-color:#c7d2fe;color:var(--ac)}
 .gcp svg{width:14px;height:14px}
 .chip.c-hand{background:#eef2ff;color:#3730a3;border-color:#c7d2fe;font-weight:700}
+
+/* ===== popover grouped by driver (gh/drivergroup.py) ===== */
+#pop.dg{padding:14px 14px 12px}
+#pop .dgb{margin-top:10px;max-height:min(52vh,430px);overflow:auto;border:1px solid var(--bd2);border-radius:8px;background:#f8fafc;padding:2px 10px 8px;overscroll-behavior:contain}
+#pop .dgh{display:flex;align-items:center;gap:8px;margin:10px 0 4px;padding-top:8px;border-top:1px solid var(--bd2);font-size:12.5px;font-weight:600;color:var(--tx)}
+#pop .dgh:first-child{border-top:0;padding-top:0;margin-top:6px}
+#pop .dgh .dgn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pop .dgh .dgc{margin-left:auto;font-size:11.5px;font-weight:700;color:#3730a3;background:#eef2ff;border-radius:999px;padding:0 8px}
+#pop .dgh.un .dgn{color:var(--mu)}#pop .dgh.un .dgc{color:var(--tx2);background:#e2e8f0}
+#pop .dgl{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:#334155}
+#pop .dgl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pop .dgs{margin-top:2px;font-size:11.5px;color:var(--mu)}
+.ksplit > span[data-pk]{cursor:pointer;border-radius:6px}
+.ksplit > span[data-pk]:hover{background:var(--ac2)}
+
+/* ===== hours left in the Urgent popover (gh/drivergroup.py, hoursleft switch) ===== */
+#pop .dgl.one{grid-template-columns:1fr}
+#pop .dgl span.hl{display:flex;align-items:baseline;justify-content:space-between;gap:6px;overflow:visible}
+#pop .dgl span.hl b{font-weight:400;overflow:hidden;text-overflow:ellipsis}
+#pop .dgl span.hl i{font-style:normal;font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:11px;font-weight:600;color:var(--tx2);white-space:nowrap}
+#pop .dgl span.hl i.hot{color:var(--red)}
+
+/* ===== week view (gh/weekview.py) ===== */
+.dc.dcw{gap:6px}.dc.dcw .wkl{font-size:11px;color:var(--mu);font-weight:500}
+.dc.dcw.on .wkl{color:inherit}
+
+/* ===== Lists & more hidden (gh/hidelists.py) ===== */
+details.more#more{display:none!important}
+#skNav a[href="#more"]{display:none!important}
 </style><style id="skinCss">
 /* ===== SKIN v1 (Claude prototype, 2026-12-07) — presentation only; all ids / data / calc untouched ===== */
 :root{--bg:#f4f5f7;--bd:#e5e7eb;--bd2:#eef0f3;--r:14px;--sh:0 1px 2px rgba(15,23,42,.04),0 2px 8px rgba(15,23,42,.04);--ease:cubic-bezier(.2,.8,.2,1)}
@@ -2947,6 +2976,97 @@ document.addEventListener('click',function(e){var t=e.target;if(!t.closest)retur
 },true);
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='fuHub'){$('hubSel').value=e.target.value;setHub(e.target.value)}});
 var _runV1=run;run=function(){_runV1();renderFU()};
+/* ===== week view (gh/weekview.py): display only ===== */
+/* 8-day set = what the page counts today; 14-day set only serves a date/week selection */
+window.__wvCut=function(snapshot){var d0=snapshot.asOf.slice(0,10).split('-'),cut=SlaCore.dayOf(Date.UTC(+d0[0],+d0[1]-1,+d0[2])-7*864e5);return snapshot.from>cut?snapshot.from:cut};
+window.__wvCand=function(name,snapshot,data){
+  var d0=snapshot.asOf.slice(0,10).split('-'),cut=SlaCore.dayOf(Date.UTC(+d0[0],+d0[1]-1,+d0[2])-7*864e5);
+  var rec=data.records.filter(function(x){return SlaCore.dayOf(x.collect)>=cut});
+  var hubs=data.hubs.map(function(h){var o={};for(var k in h)o[k]=h[k];o.count=rec.filter(function(x){return x.hub===h.hub}).length;return o});
+  var aoa=snapshot.table;   /* full table: x.row indexes point into the original rows, so the xlsx Data sheet must not use a filtered copy */
+  var d8={};for(var k in data)d8[k]=data[k];d8.records=rec;d8.hubs=hubs;
+  return {name:name,data:d8,full:data,aoa:aoa}};
+(function(){
+  var _fd=SlaCore.filterDays;
+  SlaCore.filterDays=function(data,sel){if(sel&&S.cand&&S.cand.full&&data===S.cand.data)data=S.cand.full;return _fd.call(SlaCore,data,sel)};
+  function weeks(){var now=nowVal(),d=new Date(now),mon=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-((d.getUTCDay()+6)%7));
+    return [['\u4e0a\u5468',mon-7*864e5],['\u672c\u5468',mon]].map(function(q){var w={lbl:q[0],mon:q[1],name:SlaCore.weekOf(q[1]),days:[]};
+      for(var i=0;i<7;i++)w.days.push(SlaCore.dayOf(q[1]+i*864e5));w.sun=q[1]+6*864e5;return w})}
+  function selOf(w){var s={};w.days.forEach(function(d){s[d]=1});return s}
+  var _rd=renderDbar;
+  renderDbar=function(){_rd.apply(this,arguments);
+    try{
+      var now=nowVal(),tgt=(+$('tgtIn').value||95)/100,slaH=S.hub!=='ALL'&&S.sla[S.hub]!=null?+S.sla[S.hub]:null,W=weeks();
+      if(S.wk){var cw=W.filter(function(w){return w.name===S.wk})[0];
+        if(!(S.sel&&cw&&Object.keys(S.sel).length===7&&cw.days.every(function(d){return S.sel[d]})))S.wk=null}
+      var h='',any=false;
+      W.forEach(function(w){var sel=selOf(w),r=SlaCore.evaluate(SlaCore.filterCust(SlaCore.filterDays(S.cand.data,sel),S.cust),S.hub,S.sla,now),n=r.list.length;
+        if(!n)return;any=true;var rt=r.summary.rate,cl=slaH!=null&&w.sun+(23*36e5+59*6e4+59e3)+slaH*36e5<=now;
+        h+='<button class="dc dcw'+(S.wk===w.name?' on':'')+'" data-wk="'+w.name+'" title="'+esc(w.name+' = '+w.days[0]+' ~ '+w.days[6]+' (Mon-Sun)'+(cl?'':' \u2013 SLA window still open, rate can still change'))+'"><b>'+w.name+'</b><span class="wkl">'+w.lbl+'</span><em>'+n+'</em>'+
+          (rt==null||!isFinite(rt)?'':'<i class="sr '+(cl?(rt>=tgt?'ok':'bad'):'ip')+'">'+pct(rt)+'</i>')+'</button>'});
+      var box=$('dchips'),sep=box&&box.querySelector('.dsep');
+      if(any&&sep)sep.insertAdjacentHTML('afterend',h+'<span class="dsep"></span>');
+      if(S.wk){Array.prototype.forEach.call(box.querySelectorAll('.dc[data-day].on'),function(c){c.classList.remove('on')});
+        var cw2=W.filter(function(w){return w.name===S.wk})[0],rn=$('rng'),i=rn.innerHTML.indexOf('</svg>'),
+          n2=SlaCore.filterCust(SlaCore.filterDays(S.cand.data,S.sel),S.cust).records.filter(function(x){return S.hub==='ALL'||x.hub===S.hub}).length;
+        rn.innerHTML=(i<0?'':rn.innerHTML.slice(0,i+6))+esc(cw2.name+' \u00b7 '+cw2.days[0].slice(5)+' ~ '+cw2.days[6].slice(5)+' \u00b7 7 days')+' <i>\u00b7 '+esc(tr('dfParcels',{n:n2}))+'</i>'}
+    }catch(e){window.__wvErr=String(e)}};
+  var _dc=dateClick;dateClick=function(el){S.wk=null;return _dc.apply(this,arguments)};
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-wk]');if(!b)return;
+    e.stopImmediatePropagation();e.preventDefault();
+    var w=weeks().filter(function(x){return x.name===b.getAttribute('data-wk')})[0];if(!w)return;
+    S.sel=selOf(w);S.wk=w.name;S.exp={};run()},true);
+})();
+/* ===== popover grouped by driver (gh/drivergroup.py): display only ===== */
+var DGK={urgent:1,watch:1,safe:1,ofd:1,'ofd:Urgent':1,'ofd:Watch':1,'ofd:Safe':1,'ofd:Overdue':1},DGW=460,DGUN='\u672a\u5206\u914d\u53f8\u673a';
+function dgGroups(list){
+  var tm={};((S.res&&S.res.chase)||[]).concat((S.res&&S.res.overdue)||[]).forEach(function(x){tm[x.tracking]=x});
+  var g={},un=[];
+  if(typeof dgOrder==='function')list=dgOrder(list,tm);
+  list.forEach(function(t){var x=tm[t],nm=x&&!x.inbound?String(x.driver||'').replace(/\s+/g,' ').trim():'';
+    if(!nm){un.push(t);return}
+    var k=nm.toLowerCase();(g[k]=g[k]||{name:nm,l:[]}).l.push(t)});
+  var a=Object.keys(g).map(function(k){return g[k]}).sort(function(p,q){return q.l.length-p.l.length||(p.name<q.name?-1:p.name>q.name?1:0)});
+  return {drivers:a,un:un}}
+function dgCls(k){return ''}
+function dgNum(t,k){return '<span title="'+esc(t)+'">'+esc(t)+'</span>'}
+/* ===== hours left, Urgent popover only (gh/drivergroup.py, hoursleft switch): display only ===== */
+/* time to this parcel's signing deadline = the page's own hoursLeft (deadline = Collect + this hub's SLA hours - as-of); floor, so "6h left" never overstates */
+function dgHL(x){var h=x&&x.hoursLeft;if(h==null)return null;return h<0?0:h}
+function dgOrder(list,tm){if(popKey!=='urgent')return list;
+  return list.slice().sort(function(a,b){var p=dgHL(tm[a]),q=dgHL(tm[b]);return (p==null?1e9:p)-(q==null?1e9:q)||(a<b?-1:a>b?1:0)})}
+dgCls=function(k){return k==='urgent'?' one':''};
+var _dgNum=dgNum;
+dgNum=function(t,k){if(k!=='urgent')return _dgNum(t,k);
+  var tm={};((S.res&&S.res.chase)||[]).forEach(function(x){tm[x.tracking]=x});var h=dgHL(tm[t]);
+  if(h==null)return _dgNum(t,k);var tx=h<1?'<1h left':Math.floor(h)+'h left';
+  return '<span class="hl" title="'+esc(t+' · '+tx)+'"><b>'+esc(t)+'</b><i'+(h<6?' class="hot"':'')+'>'+tx+'</i></span>'};
+var _rpDG=renderPop;
+renderPop=function(){
+  if(!DGK[popKey]){pop.classList.remove('dg');return _rpDG()}
+  var el=popEl,k=popKey,list=S.sets[k]||[],G=dgGroups(list);pop.classList.add('dg');
+  function sec(nm,l,un){return '<div class="dgh'+(un?' un':'')+'"><span class="dgn" title="'+esc(nm)+'">'+esc(nm)+'</span><span class="dgc">'+l.length+'</span></div>'+
+    '<div class="dgl'+dgCls(k)+'">'+l.map(function(t){return dgNum(t,k)}).join('')+'</div>'}
+  var body=G.drivers.map(function(d){return sec(d.name,d.l,false)}).join('')+(G.un.length?sec(DGUN,G.un,true):'');
+  pop.innerHTML='<div class="ph"><span class="kd" style="background:'+el.getAttribute('data-dot')+'"></span>'+esc(el.getAttribute('data-lbl'))+'<span class="pc">'+list.length+'</span></div>'+
+   '<div class="dgs">'+G.drivers.length+' driver'+(G.drivers.length===1?'':'s')+(G.un.length?' \u00b7 '+G.un.length+' '+DGUN:'')+'</div>'+
+   '<div class="dgb">'+body+'</div>'+
+   '<div class="pf"><span class="sp"></span><button class="btn pri sm" data-ck="'+k+'">'+CPI+esc(L.copyAll)+'</button></div>'};
+placePop=function(){var dg=pop.classList.contains('dg'),w=dg?Math.min(DGW,innerWidth-16):320;pop.style.width=dg?w+'px':'';
+  var r=popEl.getBoundingClientRect(),x=Math.min(Math.max(8,r.left),innerWidth-w-8),y=r.bottom+8,b=dg?pop.querySelector('.dgb'):null;
+  if(b)b.style.maxHeight='';pop.style.display='block';
+  var hh=pop.offsetHeight;
+  if(b&&y+hh>innerHeight-8){ /* list scrolls inside the popover: give it the roomier side of the card */
+    var below=innerHeight-8-y,above=r.top-8-8,top=above>below,room=Math.max(below,above),fixed=hh-b.clientHeight;
+    b.style.maxHeight=Math.max(140,Math.min(430,room-fixed))+'px';hh=pop.offsetHeight;if(top)y=r.top-hh-8;
+    if(y+hh>innerHeight-8)y=Math.max(8,innerHeight-8-hh)}
+  else if(y+hh>innerHeight-8&&r.top-hh-8>8)y=r.top-hh-8;
+  pop.style.left=x+'px';pop.style.top=y+'px'};
+/* OFD small groups get their own popover (same grouping); the small copy buttons keep their own click */
+function dgMark(){var c=document.querySelector('#kpis .k[data-pk="ofd"]');if(!c)return;var sp=c.querySelectorAll('.ksplit > span');if(sp.length!==4)return;
+  [['ofd:Urgent','#ef4444','Urgent'],['ofd:Watch','#f59e0b','Watch'],['ofd:Safe','#16a34a','Safe'],['ofd:Overdue','#dc2626','Late']].forEach(function(q,i){
+    if(!(S.sets[q[0]]||[]).length)return;sp[i].setAttribute('data-pk',q[0]);sp[i].setAttribute('data-lbl','OFD \u00b7 '+q[2]);sp[i].setAttribute('data-dot',q[1])})}
+var _runDG=run;run=function(){_runDG();dgMark()};
 /* ===== group copy buttons (gh/groupcopy.py): display only ===== */
 /* Watch on a driver row = deadline 24-48h left, the OFD card's Watch rule (classify: 24 <= hoursLeft < 48) */
 function gcw(d){var n=0;d.parcels.forEach(function(x){if(x.hoursLeft!=null&&x.hoursLeft>=24&&x.hoursLeft<48)n++});return n}
@@ -3067,8 +3187,8 @@ function showStation({snapshot,data}) {
     status.textContent = activeLabel;
     return;
   }
-  S.fileName = (snapshot.hub || site) + '_' + snapshot.from + '_' + snapshot.to + '_' + snapshot.version;
-  const cand = {name:sites[site], data, aoa: snapshot.table};
+  S.fileName = (snapshot.hub || site) + '_' + (window.__wvCut ? window.__wvCut(snapshot) : snapshot.from) + '_' + snapshot.to + '_' + snapshot.version;
+  const cand = window.__wvCand ? window.__wvCand(sites[site], snapshot, data) : {name:sites[site], data, aoa: snapshot.table};
   S.cands = [cand];
   $('nowIn').value = snapshot.asOf;          // V2 "Status as of" = the export moment (SAST)
   if (!rendered) { useSheet(0); rendered = true; }
