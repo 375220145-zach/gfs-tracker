@@ -291,6 +291,8 @@ details.more>summary:before,details.about>summary:before{font-size:1.45em;line-h
 #pop .dgh:first-child{border-top:0;padding-top:0;margin-top:6px}
 #pop .dgh .dgn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pop .dgh .dgc{margin-left:auto;font-size:11.5px;font-weight:700;color:#3730a3;background:#eef2ff;border-radius:999px;padding:0 8px}
+#pop .dgh .dgcp{flex:none;font:inherit;font-size:11px;font-weight:600;color:var(--tx);background:#fff;border:1px solid var(--bd);border-radius:6px;padding:1px 7px;cursor:pointer;line-height:1.5}
+#pop .dgh .dgcp:hover{border-color:#a5b4fc;color:#3730a3}
 #pop .dgh.un .dgn{color:var(--mu)}#pop .dgh.un .dgc{color:var(--tx2);background:#e2e8f0}
 #pop .dgl{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:#334155}
 #pop .dgl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -309,7 +311,7 @@ details.more>summary:before,details.about>summary:before{font-size:1.45em;line-h
 /* 14 Collect dates on the first line; the two week buttons sit on a second line */
 .dchips{flex-wrap:wrap!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;row-gap:6px}
 .dchips .wkbr{flex-basis:100%;height:0}
-.dc.dcw{gap:6px}.dc.dcw .wkl{font-size:11px;color:var(--mu);font-weight:500}
+.dc.dcw{gap:6px}.dc.dcw .wkr{font-size:12.5px;font-weight:600;color:inherit;opacity:1;white-space:nowrap}.dc.dcw.on .wkr{color:inherit}.dc.dcw .wkl{font-size:11px;color:var(--mu);font-weight:500}
 .dc.dcw.on .wkl{color:inherit}
 
 /* ===== Lists & more hidden (gh/hidelists.py) ===== */
@@ -3010,7 +3012,7 @@ window.__wvCand=function(name,snapshot,data){
       var h='',any=false;
       W.forEach(function(w){var sel=selOf(w),r=SlaCore.evaluate(SlaCore.filterCust(SlaCore.filterDays(S.cand.data,sel),S.cust),S.hub,S.sla,now),n=r.list.length;
         if(!n)return;any=true;var rt=r.summary.rate,cl=slaH!=null&&w.sun+(23*36e5+59*6e4+59e3)+slaH*36e5<=now;
-        h+='<button class="dc dcw'+(S.wk===w.name?' on':'')+'" data-wk="'+w.name+'" title="'+esc(w.name+' = '+w.days[0]+' ~ '+w.days[6]+' (Mon-Sun)'+(cl?'':' \u2013 SLA window still open, rate can still change'))+'"><b>'+w.name+'</b><em>'+n+'</em>'+
+        h+='<button class="dc dcw'+(S.wk===w.name?' on':'')+'" data-wk="'+w.name+'" title="'+esc(w.name+' = '+w.days[0]+' ~ '+w.days[6]+' (Mon-Sun)'+(cl?'':' \u2013 SLA window still open, rate can still change'))+'"><b>'+w.name+'</b><span class="wkr">\u00b7 '+w.days[0].slice(5)+'~'+w.days[6].slice(5)+'</span><em>'+n+'</em>'+
           (rt==null||!isFinite(rt)?'':'<i class="sr '+(cl?(rt>=tgt?'ok':'bad'):'ip')+'">'+pct(rt)+'</i>')+'</button>'});
       var box=$('dchips');
       if(any&&box)box.insertAdjacentHTML('beforeend','<span class="wkbr"></span>'+h);
@@ -3053,7 +3055,8 @@ var _rpDG=renderPop;
 renderPop=function(){
   if(!DGK[popKey]){pop.classList.remove('dg');return _rpDG()}
   var el=popEl,k=popKey,list=S.sets[k]||[],G=dgGroups(list);pop.classList.add('dg');
-  function sec(nm,l,un){return '<div class="dgh'+(un?' un':'')+'"><span class="dgn" title="'+esc(nm)+'">'+esc(nm)+'</span><span class="dgc">'+l.length+'</span></div>'+
+  window.__dgCopy=[];
+  function sec(nm,l,un){var ix=window.__dgCopy.length;window.__dgCopy.push(l.slice());return '<div class="dgh'+(un?' un':'')+'"><span class="dgn" title="'+esc(nm)+'">'+esc(nm)+'</span><span class="dgc">'+l.length+'</span><button type="button" class="dgcp" data-dgcp="'+ix+'" title="Copy this driver\'s tracking numbers">Copy</button></div>'+
     '<div class="dgl'+dgCls(k)+'">'+l.map(function(t){return dgNum(t,k)}).join('')+'</div>'}
   var body=G.drivers.map(function(d){return sec(d.name,d.l,false)}).join('')+(G.un.length?sec(DGUN,G.un,true):'');
   pop.innerHTML='<div class="ph"><span class="kd" style="background:'+el.getAttribute('data-dot')+'"></span>'+esc(el.getAttribute('data-lbl'))+'<span class="pc">'+list.length+'</span></div>'+
@@ -3075,6 +3078,9 @@ function dgMark(){var c=document.querySelector('#kpis .k[data-pk="ofd"]');if(!c)
   [['ofd:Urgent','#ef4444','Urgent'],['ofd:Watch','#f59e0b','Watch'],['ofd:Safe','#16a34a','Safe'],['ofd:Overdue','#dc2626','Late']].forEach(function(q,i){
     if(!(S.sets[q[0]]||[]).length)return;sp[i].setAttribute('data-pk',q[0]);sp[i].setAttribute('data-lbl','OFD \u00b7 '+q[2]);sp[i].setAttribute('data-dot',q[1])})}
 var _runDG=run;run=function(){_runDG();dgMark()};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-dgcp]');if(!b)return;
+  e.preventDefault();e.stopPropagation();
+  var list=(window.__dgCopy||[])[+b.getAttribute('data-dgcp')];copyList(list)},true);
 /* ===== group copy buttons (gh/groupcopy.py): display only ===== */
 /* Watch on a driver row = deadline 24-48h left, the OFD card's Watch rule (classify: 24 <= hoursLeft < 48) */
 function gcw(d){var n=0;d.parcels.forEach(function(x){if(x.hoursLeft!=null&&x.hoursLeft>=24&&x.hoursLeft<48)n++});return n}
@@ -3271,10 +3277,11 @@ hubT.id='skHub';nav.id='skNav';
 if(inn&&brand){brand.after(hubT);hubT.after(nav)}
 nav.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();
   var t=document.querySelector(a.getAttribute('href'));if(!t)return;if(t.tagName==='DETAILS')t.open=true;
-  var y=t.getBoundingClientRect().top+scrollY-(document.querySelector('.top').offsetHeight+16);scrollTo({top:y,behavior:'smooth'})});
+  var y=t.getBoundingClientRect().top+scrollY-(document.querySelector('.top').offsetHeight+16);scrollTo({top:y,behavior:'smooth'});
+  Array.prototype.forEach.call(nav.children,function(x){x.classList.toggle('on',x===a)});});
 var secs=['kpis','fuSec','more'];
 addEventListener('scroll',function(){var off=document.querySelector('.top').offsetHeight+40,cur=secs[0];
-  secs.forEach(function(id){var t=$(id);if(t&&t.getBoundingClientRect().top<off)cur=id});
+  secs.forEach(function(id){var t=$(id);if(t&&getComputedStyle(t).display!=='none'&&t.getBoundingClientRect().top<off)cur=id});
   Array.prototype.forEach.call(nav.children,function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)})},{passive:true});
 
 /* freshness: wrap the status line, add "x h ago" computed from the text online.js writes */
