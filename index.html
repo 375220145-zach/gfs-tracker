@@ -3002,7 +3002,7 @@ window.__wvCand=function(name,snapshot,data){
       var h='',any=false;
       W.forEach(function(w){var sel=selOf(w),r=SlaCore.evaluate(SlaCore.filterCust(SlaCore.filterDays(S.cand.data,sel),S.cust),S.hub,S.sla,now),n=r.list.length;
         if(!n)return;any=true;var rt=r.summary.rate,cl=slaH!=null&&w.sun+(23*36e5+59*6e4+59e3)+slaH*36e5<=now;
-        h+='<button class="dc dcw'+(S.wk===w.name?' on':'')+'" data-wk="'+w.name+'" title="'+esc(w.name+' = '+w.days[0]+' ~ '+w.days[6]+' (Mon-Sun)'+(cl?'':' \u2013 SLA window still open, rate can still change'))+'"><b>'+w.name+'</b><span class="wkl">'+w.lbl+'</span><em>'+n+'</em>'+
+        h+='<button class="dc dcw'+(S.wk===w.name?' on':'')+'" data-wk="'+w.name+'" title="'+esc(w.name+' = '+w.days[0]+' ~ '+w.days[6]+' (Mon-Sun)'+(cl?'':' \u2013 SLA window still open, rate can still change'))+'"><b>'+w.name+'</b><em>'+n+'</em>'+
           (rt==null||!isFinite(rt)?'':'<i class="sr '+(cl?(rt>=tgt?'ok':'bad'):'ip')+'">'+pct(rt)+'</i>')+'</button>'});
       var box=$('dchips'),sep=box&&box.querySelector('.dsep');
       if(any&&sep)sep.insertAdjacentHTML('afterend',h+'<span class="dsep"></span>');
