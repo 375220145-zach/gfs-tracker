@@ -317,6 +317,14 @@ details.more>summary:before,details.about>summary:before{font-size:1.45em;line-h
 /* ===== Lists & more hidden (gh/hidelists.py) ===== */
 details.more#more{display:none!important}
 #skNav a[href="#more"]{display:none!important}
+
+/* ===== per-driver In hand / Urgent / Watch split (gh/drvsplit.py) ===== */
+.dcnt button.chip.ds-tab{font-family:inherit;line-height:1.2;cursor:pointer;transition:background .12s,border-color .12s,color .12s,box-shadow .12s}
+.dcnt button.chip.ds-tab:disabled{cursor:default}
+.dcnt button.chip.ds-tab:not(:disabled):hover{filter:brightness(.96)}
+.dcnt button.chip.ds-tab.c-hand.on{background:#4f46e5;color:#fff;border-color:#4338ca;box-shadow:0 1px 2px rgba(79,70,229,.25)}
+.dcnt button.chip.ds-tab.c-red.on{background:#dc2626;color:#fff;border-color:#b91c1c;box-shadow:0 1px 2px rgba(220,38,38,.25)}
+.dcnt button.chip.ds-tab.c-amb.on{background:#d97706;color:#fff;border-color:#b45309;box-shadow:0 1px 2px rgba(217,119,6,.25)}
 </style><style id="skinCss">
 /* ===== SKIN v1 (Claude prototype, 2026-12-07) — presentation only; all ids / data / calc untouched ===== */
 :root{--bg:#f4f5f7;--bd:#e5e7eb;--bd2:#eef0f3;--r:14px;--sh:0 1px 2px rgba(15,23,42,.04),0 2px 8px rgba(15,23,42,.04);--ease:cubic-bezier(.2,.8,.2,1)}
@@ -2981,6 +2989,52 @@ document.addEventListener('click',function(e){var t=e.target;if(!t.closest)retur
 },true);
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='fuHub'){$('hubSel').value=e.target.value;setHub(e.target.value)}});
 var _runV1=run;run=function(){_runV1();renderFU()};
+/* ===== per-driver In hand / Urgent / Watch split (gh/drvsplit.py): display only ===== */
+(function(){
+  S.fuDrvTab=S.fuDrvTab||{};
+  function dsLists(d){
+    var u=[],w=[];
+    d.parcels.forEach(function(x){
+      if(x.urg==='soon')u.push(x);
+      else if(x.hoursLeft!=null&&x.hoursLeft>=24&&x.hoursLeft<48)w.push(x);
+    });
+    return {all:d.parcels,urgent:u,watch:w};
+  }
+  fuDrvRow=function(d,i){
+    var dk=d.driver.toLowerCase(),op=!!S.fuExp[dk],ls=dsLists(d);
+    var tab=S.fuDrvTab[dk]||'all';
+    if((tab==='urgent'&&!ls.urgent.length)||(tab==='watch'&&!ls.watch.length)){tab='all';S.fuDrvTab[dk]='all'}
+    var cur=ls[tab],first=d.parcels[0];
+    S.sets['fu:drv:'+i]=cur.map(function(x){return x.tracking});
+    var btnLbl=tab==='urgent'?'Copy Urgent ('+cur.length+')':tab==='watch'?'Copy Watch ('+cur.length+')':'Copy tracking ('+cur.length+')';
+    function pill(k,lbl,n,cls,tip){
+      var dis=(k!=='all'&&!n),on=(tab===k&&(op||tab!=='all'));
+      return '<button type="button" class="chip ds-tab '+(dis?'c-gry':cls)+(on?' on':'')+'" data-fdt="'+k+'" data-fdi="'+i+'"'+(dis?' disabled':'')+' aria-pressed="'+(tab===k?'true':'false')+'" title="'+tip+'">'+lbl+' '+n+'</button>';
+    }
+    return '<div class="drow'+(op?' open':'')+'"><div class="drh"><button class="dname" data-fx="'+i+'"><span class="car">'+FU_CAR+'</span><span class="dn">'+esc(d.driver)+'</span></button>'+
+      '<div class="dcnt">'+
+        pill('all','In hand',d.total,'c-hand','All parcels currently listed under this driver')+
+        pill('urgent','Urgent',ls.urgent.length,'c-red','Deadline within 24 hours (excludes overdue)')+
+        pill('watch','Watch',ls.watch.length,'c-amb','Deadline in 24-48 hours')+
+        (d.unknown?'<span class="chip c-gry">Deadline unknown '+d.unknown+'</span>':'')+
+      '</div>'+
+      '<div class="dmin"><span class="ds2">Earliest deadline</span><span class="num">'+esc(d.minDeadline==null?'unknown':fuDl(d.minDeadline))+'</span>'+(first?' '+fuUrgChip(first):'')+'</div>'+
+      '<div class="dops"><button class="btn sm pri" data-ck="fu:drv:'+i+'">'+CPI+btnLbl+'</button></div></div>'+
+      (op?'<div class="dpar">'+fuCards(cur,false)+'</div>':'')+'</div>';
+  };
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest&&e.target.closest('[data-fdt]');
+    if(!b||b.disabled)return;
+    e.stopPropagation();
+    var i=+b.getAttribute('data-fdi'),t=b.getAttribute('data-fdt');
+    var d=S.fu&&S.fu.drivers&&S.fu.drivers[i];
+    if(!d)return;
+    var dk=d.driver.toLowerCase();
+    S.fuDrvTab[dk]=t;
+    S.fuExp[dk]=true;
+    renderFU();
+  },true);
+})();
 /* ===== week view (gh/weekview.py): display only ===== */
 /* 8-day set = what the page counts today; 14-day set only serves a date/week selection */
 window.__wvDayMap=function(m){
