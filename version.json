@@ -1,0 +1,24 @@
+{
+  "sites": {
+    "soweto": {
+      "version": "20261227t212026-eea1c8",
+      "sha256": "634ed35317081842df2646be13f3c905feddfa3618d593c4c1b3d4c6875e2077"
+    },
+    "pretoria": {
+      "version": "20261227t212026-eea1c8",
+      "sha256": "f404e129e448bacfb497ba430ba25f62bb0f4f6914dd2261b5f6890bba70769f"
+    },
+    "jet-park": {
+      "version": "20261227t212026-eea1c8",
+      "sha256": "92a99429fc7643ee1998dc5c38762a9669c09c2a5f872d79d9377b7191d74331"
+    },
+    "bloemfontein": {
+      "version": "20261227t212026-eea1c8",
+      "sha256": "364a0903d20446a09ade17e2570310429413ff95bd54d1d723712911edf8d6e8"
+    },
+    "cape-town": {
+      "version": "20261227t122853-98209b",
+      "sha256": "0724bc116c0f1d262c4293f7a0b647b3ea06821245cd2441c0694be9cdaeb011"
+    }
+  }
+}
