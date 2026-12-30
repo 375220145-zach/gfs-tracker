@@ -2961,10 +2961,8 @@ function renderFU(){
     h+='<div class="fbulk"><span class="ds">'+f.drivers.length+' driver(s) \u00b7 '+nDrvP+' parcel(s) out for delivery \u00b7 '+nOver+' overdue</span><button class="btn sm" data-ck="fu:drvAll">'+CPI+'Copy all OFD tracking ('+nDrvP+')</button></div>';
     h+='<div class="dlist">'+f.drivers.map(fuDrvRow).join('')+'</div>';
   }else{
-    h+='<div class="fnone"><b>No driver follow-ups right now.</b><span>Warehouse: '+nWh+' to dispatch \u00b7 '+G.handover.length+' handover to check \u00b7 '+(G.checkReturn.length+G.checkDriver.length)+' to check below.</span><button class="btn sm" data-ftab="wh">Open Warehouse dispatch</button></div>';
+    h+='<div class="fnone"><b>No driver follow-ups right now.</b><span>Warehouse: '+nWh+' to dispatch \u00b7 '+G.handover.length+' handover to check.</span><button class="btn sm" data-ftab="wh">Open Warehouse dispatch</button></div>';
   }
-  h+=fuSection('checkDriver','Check driver','Out for delivery but no driver name \u2013 find who has it.',G.checkDriver,false);
-  h+=fuSection('checkReturn','Check return / next step','Last attempt failed and no return-to-hub scan yet. Last driver shown.',G.checkReturn,true);
   $('f_drv').innerHTML=h;
   // warehouse tab
   var w='';
