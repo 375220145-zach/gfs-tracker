@@ -499,7 +499,7 @@ body{font-family:var(--font);letter-spacing:0;overflow-x:clip}
 .sx-all b{color:var(--red);font-size:var(--fs-m)}.sx-all.amb b{color:var(--amb)}
 .sx-all:hover{color:var(--ac)}
 .sk-tll span:nth-child(-n+2){display:none}   /* Urgent and Watch are already on the cards above the bar */
-#fuSec{margin-top:0}
+#fuSec{margin-top:24px;scroll-margin-top:64px}#board{scroll-margin-top:64px}
 #pop{box-shadow:var(--sh2)}
 
 /* --- Driver 14d --- */
@@ -2096,9 +2096,10 @@ setInterval(fresh,30000);
 var row=document.createElement('div');row.className='sx-row';row.id='sxViews';
 row.innerHTML='<div class="sx-seg" role="tablist" aria-label="SLA Tracker views"><button type="button" role="tab" data-sv="ov" aria-selected="true">Overview</button><button type="button" role="tab" data-sv="fu" aria-selected="false">Follow-up<i id="sxFuN"></i></button></div><p class="sx-meta" id="sxCov"></p>';
 var wrap=document.querySelector('.sk-fresh');wrap.parentNode.insertBefore(row,wrap);
-function setView(v){view=v;$('board').hidden=v!=='ov';$('fuSec').hidden=v!=='fu';
-  row.querySelectorAll('[data-sv]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.sv===v)})}
-setView('ov');
+function setView(v,jump){view=v;$('board').hidden=false;$('fuSec').hidden=false;
+  row.querySelectorAll('[data-sv]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.sv===v)});
+  if(jump){var el=v==='fu'?$('fuSec'):$('board');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}}
+setView('ov',false);
 
 /* ---------- after each tracker render ---------- */
 function afterRun(){
@@ -2167,7 +2168,7 @@ function show(t){
 $('sxTabs').addEventListener('click',function(e){var b=e.target.closest('[data-sx]');if(b)show(b.dataset.sx)});
 $('sxTabs').addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;
   var l=[].slice.call(this.children),b=l[(l.indexOf(document.activeElement)+d+l.length)%l.length];b.focus();show(b.dataset.sx)});
-row.addEventListener('click',function(e){var b=e.target.closest('[data-sv]');if(b)setView(b.dataset.sv)});
+row.addEventListener('click',function(e){var b=e.target.closest('[data-sv]');if(b)setView(b.dataset.sv,true)});
 
 /* ---------- Excel library: fetched on the first Download click, not on page load ---------- */
 var dl=$('dl');
