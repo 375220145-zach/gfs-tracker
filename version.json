@@ -1,20 +1,20 @@
 {
   "sites": {
     "soweto": {
-      "version": "20270102t145412-ea365b",
-      "sha256": "fa2d44ab5c71fd222d48fc18f3815e38a305027875599442dd12588eef8188c3"
+      "version": "20270102t175125-1b765a",
+      "sha256": "ca7e152f102a8bd39849ba4a4452b2313852a6cbd99df1d57274741acceb264d"
     },
     "pretoria": {
-      "version": "20270102t145412-ea365b",
-      "sha256": "ad8ca465aca85ec94d4fb2edfa87a86d07b6638470b563b3ab6faa2991cfa733"
+      "version": "20270102t175125-1b765a",
+      "sha256": "3bb61580398b8aefe4d47d6c32215d9fb59614e1682905953077048153dcfaed"
     },
     "jet-park": {
-      "version": "20270102t145412-ea365b",
-      "sha256": "a13174e49a6d41a0b930e2a617350cb255e8ebb5fc851e767216d5947aa34c1b"
+      "version": "20270102t175125-1b765a",
+      "sha256": "29f3cb9e7b650960946a02eefdc7f34137431e06a4a867b24976911f4156a0e4"
     },
     "bloemfontein": {
-      "version": "20270102t145412-ea365b",
-      "sha256": "f5c06b288ed99ae9328eec3f4beece737e835a48cd1df25562713dcdd2134c89"
+      "version": "20270102t175125-1b765a",
+      "sha256": "12c20bfa49b10836c2a28f837e60cfe44162e09da98250f5517d1f5b728d174b"
     },
     "cape-town": {
       "version": "20261228t052544-b009ec",
